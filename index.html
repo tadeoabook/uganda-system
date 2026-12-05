@@ -1,240 +1,121 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UDBMS - Automatic Sync</title>
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UDBMS</title>
 <style>
-body{font-family:Arial;padding:15px;background:#f4f4f4}
-.card{background:#fff;padding:15px;border-radius:10px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
-input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;font-size:16px}
-button{background:#0a7a42;color:#fff;border:none;font-weight:bold}
-button.red{background:#c00} button.gray{background:#666}
-small{color:#666}
-#syncStatus{font-weight:bold;text-align:center;padding:8px}
-</style>
-</head>
-<body>
-
-<div id="syncStatus">🔄 Connecting...</div>
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f1f5f9;padding-bottom:80px}
+.top{background:linear-gradient(135deg,#0f172a,#2563eb);color:#fff;padding:14px;position:sticky;top:0;z-index:10}
+.top h1{margin:0;font-size:22px}.top p{margin:4px 0 0;font-size:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ef4444}.dot.on{background:#22c55e}
+.card{background:#fff;margin:12px;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+input,select{width:100%;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:10px;background:#f8fafc;font-size:15px}
+.btn{width:100%;padding:13px;margin-top:10px;border:none;border-radius:12px;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;font-weight:900;cursor:pointer;font-size:15px}
+.bGreen{background:linear-gradient(135deg,#16a34a,#22c55e)} .bDark{background:linear-gradient(135deg,#0f172a,#475569)} .bOrange{background:linear-gradient(135deg,#d97706,#f59e0b)} .bRed{background:linear-gradient(135deg,#dc2626,#f87171)} .bGrey{background:linear-gradient(135deg,#64748b,#94a3b8)}
+.tabs{display:flex;gap:8px;margin:12px}.tab{flex:1;padding:12px;border:none;border-radius:10px;background:#e2e8f0;font-weight:900;cursor:pointer}.tab.active{background:linear-gradient(135deg,#0f172a,#2563eb);color:#fff}
+.small{font-size:12px;color:#475569}.row{display:flex;gap:8px}.row>*{flex:1}
+.kpi{display:flex;gap:8px}.kpi div{flex:1;background:#eef2ff;padding:12px;border-radius:12px;text-align:center}.kpi b{font-size:18px;display:block}
+</style></head><body>
+<div class="top"><h1>UDBMS</h1><p><span id="netDot" class="dot"></span> <span id="netTxt"></span> • <span id="syncStatus"></span><br><span id="welcome"></span></p></div>
 
 <div id="loginBox" class="card">
-<h2>UDBMS Login</h2>
-<select id="role">
-<option value="developer">Developer</option>
-<option value="owner">Business Owner</option>
-<option value="worker">Worker</option>
-</select>
-<input id="phone" placeholder="Phone (e.g 0771234567)">
+<h2 style="margin:0">Login</h2>
+<select id="role"><option value="developer">Developer</option><option value="owner">Business Owner</option><option value="worker">Worker</option></select>
+<input id="phone" placeholder="Phone">
 <input id="pass" type="password" placeholder="Password">
-<button onclick="doLogin()">LOGIN</button>
-<small>Developer: phone 0770000000 / pass admin123 - change in code</small>
+<button class="btn" onclick="doLogin()">LOGIN</button>
 </div>
 
 <div id="main" style="display:none">
-<div class="card">
-<b id="welcome"></b><br><small id="myBizLabel"></small><br>
-<button class="red" onclick="logout()">Logout</button>
+<div class="tabs">
+<button class="tab active" id="tabD" onclick="showTab('d')">📊 Dashboard</button>
+<button class="tab" id="tabP" onclick="showTab('p')">📦 Products</button>
+<button class="tab" id="tabS" onclick="showTab('s')">💰 Sales</button>
+<button class="tab" id="tabM" onclick="showTab('m')">⚙️ Manage</button>
 </div>
 
+<div id="pageD">
 <div id="devBox" class="card" style="display:none">
-<h3>+ Create Business</h3>
-<input id="bizName" placeholder="Business Name e.g Kabahinda Shop">
-<input id="bizPhone" placeholder="Owner Phone">
-<input id="bizPass" placeholder="Owner Password">
-<button onclick="createBusiness()">Create Business</button>
-<h3>All Businesses (Developer Only)</h3>
-<div id="allBiz"></div>
+<h3 style="margin:0">+ Create Business</h3>
+<input id="bizName" placeholder="Business Name"><input id="bizPhone" placeholder="Owner Phone"><input id="bizPass" placeholder="Owner Password">
+<input id="workerPhone" placeholder="Worker Phone"><input id="workerPass" placeholder="Worker Password">
+<button class="btn bGreen" onclick="createBusiness()">Create Business</button>
+<h3>All Businesses</h3><div id="allBiz"></div>
+</div>
+<div class="card"><h3 style="margin:0">📊 <span id="bizTitle">My Business</span></h3><div class="kpi" style="margin-top:10px">
+<div>Stock Value<b id="kStock">0</b></div><div>Today Sales<b id="kToday">0</b></div><div>Total Sales<b id="kTotal">0</b></div>
+</div><div class="kpi" style="margin-top:8px">
+<div>Profit<b id="kProfit">0</b></div><div>Expenses<b id="kExp">0</b></div><div>Debtors<b id="kDebt">0</b></div>
+</div></div>
+<div class="card"><h3 style="margin:0">💸 Add Expense</h3><input id="expName" placeholder="Expense"><input id="expAmt" type="number" placeholder="Amount"><button class="btn bOrange" onclick="addExpense()">Save Expense</button><div id="expList"></div></div>
+<div class="card"><h3 style="margin:0">🧾 Debtors</h3><input id="debName" placeholder="Customer Name"><input id="debAmt" type="number" placeholder="Amount Owed"><button class="btn bDark" onclick="addDebtor()">Add Debtor</button><div id="debList"></div></div>
 </div>
 
-<div id="bizBox" class="card">
-<h3 id="bizTitle">My Business</h3>
-<input id="prodName" placeholder="Product Name">
-<input id="prodBuy" type="number" placeholder="Buying Price">
-<input id="prodSell" type="number" placeholder="Selling Price">
-<input id="prodQty" type="number" placeholder="Quantity">
-<button onclick="addProduct()">Add Product</button>
-<div id="prodList"></div>
+<div id="pageP" style="display:none">
+<div class="card"><h3 style="margin:0">📦 Add Product</h3>
+<input id="prodName" placeholder="Product Name"><div class="row"><input id="prodBuy" type="number" placeholder="Buying Price"><input id="prodSell" type="number" placeholder="Selling Price"></div><input id="prodQty" type="number" placeholder="Quantity"><button class="btn bGreen" onclick="addProduct()">Add Product</button></div>
+<div class="card"><h3 style="margin:0">📦 Stock List</h3><input id="prodSearch" placeholder="Search product..." oninput="render()"><div id="prodList"></div></div>
 </div>
 
-<div id="salesBox" class="card">
-<h3>Sell / Record Sale</h3>
-<select id="saleProd"></select>
-<input id="saleQty" type="number" placeholder="Qty to sell" value="1">
-<button onclick="makeSale()">SELL</button>
-<div id="salesList"></div>
+<div id="pageS" style="display:none">
+<div class="card"><h3 style="margin:0">💰 Make Sale</h3><select id="saleProd"></select><input id="saleQty" type="number" value="1" placeholder="Qty"><select id="saleType"><option value="Cash">Cash</option><option value="Credit">Credit / Debt</option></select><button class="btn" onclick="makeSale()">SELL NOW</button></div>
+<div class="card"><h3 style="margin:0">🧾 Sales History</h3><input id="saleSearch" placeholder="Search sales..." oninput="render()"><div id="salesList"></div></div>
+<div class="card"><button class="btn bGrey" onclick="downloadBackup()">⬇️ Download Backup CSV</button><button class="btn bRed" onclick="logout()">Logout</button></div>
+</div>
+
+<div id="pageM" style="display:none">
+<div class="card"><h3 style="margin:0">⚙️ Manage</h3><p class="small" id="manageInfo"></p><button class="btn bGrey" onclick="syncDown()">⬇️ Refresh</button><button class="btn bRed" onclick="logout()">Logout</button></div>
 </div>
 </div>
 
-<!-- Firebase Compat -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
-// ===== YOUR FIREBASE CONFIG - ALREADY PUT IN =====
-const firebaseConfig = {
-  apiKey: "AIzaSyC9wBXfjOCPNC632r9dv_cuJu2WgLulCgM",
-  authDomain: "udbms-3c853.firebaseapp.com",
-  databaseURL: "https://udbms-3c853-default-rtdb.firebaseio.com",
-  projectId: "udbms-3c853",
-  storageBucket: "udbms-3c853.firebasestorage.app",
-  messagingSenderId: "5773460470",
-  appId: "1:5773460470:web:a0a8268e410427d2013dd7",
-  measurementId: "G-DP3DL9BB5P"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-
-// ===== DATA =====
-let businesses = []; // {id, name, phone, pass, products:[], sales:[]}
-let currentUser = null; // {role, bizId, name}
-let myBizId = localStorage.getItem('udbms_bizId') || null;
-let myRole = localStorage.getItem('udbms_role') || null;
-
-function saveLocal(){
-  localStorage.setItem('udbms_bizId', myBizId||'');
-  localStorage.setItem('udbms_role', myRole||'');
+const firebaseConfig={apiKey:"AIzaSyC9wBXfjOCPNC632r9dv_cuJu2WgLulCgM",authDomain:"udbms-3c853.firebaseapp.com",databaseURL:"https://udbms-3c853-default-rtdb.firebaseio.com",projectId:"udbms-3c853",storageBucket:"udbms-3c853.firebasestorage.app",messagingSenderId:"5773460470",appId:"1:5773460470:web:a0a8268e410427d2013dd7",measurementId:"G-DP3DL9BB5P"};
+let db=null; try{firebase.initializeApp(firebaseConfig); db=firebase.database();}catch(e){}
+let businesses=[], currentUser=null;
+function showTab(t){['d','p','s','m'].forEach(x=>{document.getElementById('page'+x.toUpperCase()).style.display=(x===t?'block':'none');document.getElementById('tab'+x.toUpperCase()).classList.toggle('active',x===t);});}
+function setStatus(t){document.getElementById('syncStatus').innerText=t;}
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function getMyBiz(){if(!currentUser) return null; if(currentUser.role==='developer') return businesses[0]||null; return businesses.find(b=>b.id===currentUser.bizId)||null;}
+function pushToCloud(){if(!currentUser) return; if(currentUser.role==='developer'){db.ref('businesses').set(businesses);}else{let m=getMyBiz(); if(m) db.ref('businesses/'+m.id).set(m);} setStatus('✅ Synced');}
+function listenCloud(){if(!currentUser) return; if(currentUser.role==='developer'){db.ref('businesses').on('value',snap=>{let v=snap.val(); businesses=v?Object.values(v):[]; render(); setStatus('✅ Connected');});}else{db.ref('businesses/'+currentUser.bizId).on('value',snap=>{let v=snap.val(); if(v){let i=businesses.findIndex(b=>b.id===v.id); if(i>=0) businesses[i]=v; else businesses.push(v);} render(); setStatus('✅ Connected');});}}
+function doLogin(){let role=document.getElementById('role').value; let phone=document.getElementById('phone').value.trim(); let pass=document.getElementById('pass').value.trim();
+if(role==='developer'){if(phone==='0770000000'&&pass==='admin123'){currentUser={role:'developer',name:'Developer'}; startApp();}else alert('Wrong login'); return;}
+db.ref('businesses').once('value').then(snap=>{let list=Object.values(snap.val()||{}); let found=null, isWorker=false;
+for(let b of list){if(b.phone===phone&&b.pass===pass){found=b; break;} if(b.workerPhone===phone&&b.workerPass===pass){found=b; isWorker=true; break;}}
+if(!found){alert('Not found'); return;}
+currentUser={role:isWorker?'worker':'owner',bizId:found.id,name:found.name}; businesses=list; startApp();});}
+function startApp(){document.getElementById('loginBox').style.display='none'; document.getElementById('main').style.display='block'; document.getElementById('welcome').innerText=currentUser.name+' ('+currentUser.role+')'; document.getElementById('devBox').style.display=currentUser.role==='developer'?'block':'none'; showTab('d'); db.ref('businesses').off(); listenCloud(); render();}
+function logout(){try{db.ref('businesses').off();}catch(e){} location.reload();}
+function createBusiness(){let n=document.getElementById('bizName').value.trim(); let p=document.getElementById('bizPhone').value.trim(); let pw=document.getElementById('bizPass').value.trim(); if(!n||!p||!pw) return; let b={id:'biz_'+Date.now(),name:n,phone:p,pass:pw,workerPhone:document.getElementById('workerPhone').value.trim(),workerPass:document.getElementById('workerPass').value.trim(),products:[],sales:[],expenses:[],debtors:[],created:todayStr()}; businesses.push(b); pushToCloud(); render();}
+function addProduct(){let biz=getMyBiz(); if(!biz) return; let n=document.getElementById('prodName').value.trim(); if(!n) return; biz.products=biz.products||[]; biz.products.push({id:Date.now(),name:n,buy:+document.getElementById('prodBuy').value||0,sell:+document.getElementById('prodSell').value||0,qty:+document.getElementById('prodQty').value||0}); pushToCloud(); render();}
+function makeSale(){let biz=getMyBiz(); if(!biz) return; let pid=document.getElementById('saleProd').value; let q=+document.getElementById('saleQty').value||1; let p=(biz.products||[]).find(x=>x.id==pid); if(!p) return; if(p.qty<q){alert('Not enough stock'); return;} p.qty-=q; biz.sales=biz.sales||[]; let type=document.getElementById('saleType').value; let total=p.sell*q; biz.sales.push({prod:p.name,qty:q,total:total,type:type,date:todayStr(),time:new Date().toLocaleString()}); if(type==='Credit'){biz.debtors=biz.debtors||[]; biz.debtors.push({name:'Customer - '+p.name,amt:total,date:todayStr(),paid:false});} pushToCloud(); render();}
+function addExpense(){let biz=getMyBiz(); if(!biz) return; let n=document.getElementById('expName').value.trim(); let a=+document.getElementById('expAmt').value||0; if(!n) return; biz.expenses=biz.expenses||[]; biz.expenses.push({name:n,amt:a,date:todayStr()}); pushToCloud(); render();}
+function addDebtor(){let biz=getMyBiz(); if(!biz) return; let n=document.getElementById('debName').value.trim(); let a=+document.getElementById('debAmt').value||0; if(!n) return; biz.debtors=biz.debtors||[]; biz.debtors.push({name:n,amt:a,date:todayStr(),paid:false}); pushToCloud(); render();}
+function payDebtor(i){let biz=getMyBiz(); biz.debtors[i].paid=true; pushToCloud(); render();}
+function delProduct(id){let biz=getMyBiz(); biz.products=biz.products.filter(x=>x.id!==id); pushToCloud(); render();}
+function render(){if(!currentUser) return; let biz=getMyBiz(); let isWorker=currentUser.role==='worker';
+if(currentUser.role==='developer'){document.getElementById('allBiz').innerHTML=businesses.map(b=>`<div>🏪 <b>${b.name}</b> - ${b.phone} - Products:${(b.products||[]).length} Sales:${(b.sales||[]).length}</div>`).join('')||'No businesses'; document.getElementById('manageInfo').innerText='Developer - All businesses';}
+else{document.getElementById('manageInfo').innerText='Business: '+biz.name;}
+if(!biz) return; document.getElementById('bizTitle').innerText=biz.name;
+let stockVal=(biz.products||[]).reduce((s,p)=>s+p.buy*p.qty,0);
+let todaySales=(biz.sales||[]).filter(s=>s.date===todayStr()).reduce((s,x)=>s+x.total,0);
+let totalSales=(biz.sales||[]).reduce((s,x)=>s+x.total,0);
+let profit=(biz.sales||[]).reduce((s,x)=>{let p=(biz.products||[]).find(pp=>pp.name===x.prod); return s+(p? (p.sell-p.buy)*x.qty : 0);},0);
+let expTotal=(biz.expenses||[]).reduce((s,x)=>s+x.amt,0);
+let debtTotal=(biz.debtors||[]).filter(d=>!d.paid).reduce((s,x)=>s+x.amt,0);
+document.getElementById('kStock').innerText=stockVal; document.getElementById('kToday').innerText=todaySales; document.getElementById('kTotal').innerText=totalSales;
+document.getElementById('kProfit').innerText=isWorker?'***':profit; document.getElementById('kExp').innerText=expTotal; document.getElementById('kDebt').innerText=debtTotal;
+let q=(document.getElementById('prodSearch').value||'').toLowerCase();
+document.getElementById('prodList').innerHTML=(biz.products||[]).filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<div>📦 ${p.name} - Stock:${p.qty} - Sell:${p.sell} ${isWorker?'':'| Buy:'+p.buy+' | Profit:'+(p.sell-p.buy)} <button onclick="delProduct(${p.id})">Delete</button></div>`).join('')||'No products';
+document.getElementById('saleProd').innerHTML=(biz.products||[]).map(p=>`<option value="${p.id}">${p.name} (${p.qty}) - ${p.sell}</option>`).join('');
+let sq=(document.getElementById('saleSearch').value||'').toLowerCase();
+document.getElementById('salesList').innerHTML=(biz.sales||[]).slice(-20).reverse().filter(s=>(s.prod+' '+s.type).toLowerCase().includes(sq)).map(s=>`<div>✅ ${s.prod} x${s.qty} = ${s.total} (${s.type}) - ${s.time||s.date}</div>`).join('')||'No sales';
+document.getElementById('expList').innerHTML=(biz.expenses||[]).slice(-10).reverse().map(e=>`<div>💸 ${e.name} - ${e.amt} - ${e.date}</div>`).join('');
+document.getElementById('debList').innerHTML=(biz.debtors||[]).map((d,i)=>`<div>🧾 ${d.name} - ${d.amt} - ${d.paid?'PAID ✅':'OWING'} ${!d.paid?`<button onclick="payDebtor(${i})">Mark Paid</button>`:''}</div>`).join('')||'No debtors';
 }
-
-// ===== AUTOMATIC SYNC - NO CODE =====
-// Developer syncs ALL, Owner/Worker sync ONLY their business
-function pushToCloud(){
-  if(!currentUser) return;
-  if(currentUser.role==='developer'){
-    db.ref('businesses').set(businesses);
-  } else {
-    let mine = businesses.find(b=>b.id===currentUser.bizId);
-    if(mine) db.ref('businesses/'+mine.id).set(mine);
-  }
-  document.getElementById('syncStatus').innerText = '✅ Synced - Automatic';
-}
-
-function listenCloud(){
-  if(currentUser && currentUser.role==='developer'){
-    db.ref('businesses').on('value', snap=>{
-      let val = snap.val();
-      if(val) businesses = Array.isArray(val) ? val : Object.values(val);
-      else businesses = [];
-      render();
-      document.getElementById('syncStatus').innerText = '✅ Connected - Automatic Sync ON (Developer sees ALL)';
-    });
-  } else if(currentUser){
-    // PRIVATE: Only listen to MY business - never downloads others
-    db.ref('businesses/'+currentUser.bizId).on('value', snap=>{
-      let val = snap.val();
-      if(val){
-        let idx = businesses.findIndex(b=>b.id===val.id);
-        if(idx>=0) businesses[idx]=val; else businesses.push(val);
-      }
-      render();
-      document.getElementById('syncStatus').innerText = '✅ Connected - Automatic Sync ON (Only My Business)';
-    });
-  }
-}
-
-// ===== LOGIN =====
-function doLogin(){
-  let role = document.getElementById('role').value;
-  let phone = document.getElementById('phone').value.trim();
-  let pass = document.getElementById('pass').value.trim();
-
-  if(role==='developer'){
-    if(phone==='0770000000' && pass==='admin123'){
-      currentUser={role:'developer', name:'Developer'};
-      myRole='developer'; myBizId='';
-      saveLocal();
-      startApp();
-      return;
-    } else { alert('Wrong Developer login'); return; }
-  }
-  // For Owner/Worker, we need to load from cloud first
-  db.ref('businesses').once('value').then(snap=>{
-    let val = snap.val();
-    let list = val ? Object.values(val) : [];
-    let found = list.find(b=>b.phone===phone && b.pass===pass);
-    if(!found){ alert('Business not found. Ask Developer to create it first.'); return; }
-    currentUser={role:role, bizId:found.id, name:found.name};
-    myRole=role; myBizId=found.id; saveLocal();
-    businesses=list;
-    startApp();
-  });
-}
-
-function startApp(){
-  document.getElementById('loginBox').style.display='none';
-  document.getElementById('main').style.display='block';
-  document.getElementById('welcome').innerText = 'Hello '+currentUser.name+' ('+currentUser.role+')';
-  document.getElementById('devBox').style.display = currentUser.role==='developer' ? 'block':'none';
-  // Stop old listeners
-  db.ref('businesses').off();
-  listenCloud();
-  render();
-}
-
-function logout(){
-  db.ref('businesses').off();
-  currentUser=null; myBizId=''; myRole=''; saveLocal();
-  location.reload();
-}
-
-// ===== ACTIONS =====
-function createBusiness(){
-  let name=document.getElementById('bizName').value.trim();
-  let phone=document.getElementById('bizPhone').value.trim();
-  let pass=document.getElementById('bizPass').value.trim();
-  if(!name||!phone||!pass) return alert('Fill all');
-  let biz={id:'biz_'+Date.now(), name:name, phone:phone, pass:pass, products:[], sales:[]};
-  businesses.push(biz);
-  pushToCloud(); render();
-  alert('Created '+name);
-}
-function addProduct(){
-  let biz = getMyBiz(); if(!biz) return;
-  let n=document.getElementById('prodName').value.trim();
-  let buy=+document.getElementById('prodBuy').value;
-  let sell=+document.getElementById('prodSell').value;
-  let qty=+document.getElementById('prodQty').value;
-  if(!n) return alert('Product name');
-  biz.products.push({id:Date.now(), name:n, buy:buy, sell:sell, qty:qty});
-  pushToCloud(); render();
-}
-function makeSale(){
-  let biz=getMyBiz(); if(!biz) return;
-  let pid=document.getElementById('saleProd').value;
-  let q=+document.getElementById('saleQty').value||1;
-  let p=biz.products.find(x=>x.id==pid); if(!p) return;
-  if(p.qty<q) return alert('Not enough stock');
-  p.qty-=q;
-  biz.sales.push({prod:p.name, qty:q, total:p.sell*q, date:new Date().toLocaleString()});
-  pushToCloud(); render();
-}
-function getMyBiz(){
-  if(currentUser.role==='developer'){
-    // Developer picks first business for demo - in real use developer selects
-    return businesses[0];
-  }
-  return businesses.find(b=>b.id===currentUser.bizId);
-}
-
-// ===== RENDER - PRIVACY FILTER =====
-function render(){
-  if(!currentUser) return;
-  let myBiz = getMyBiz();
-  if(currentUser.role==='developer'){
-    document.getElementById('allBiz').innerHTML = businesses.map(b=>`<div>🏪 <b>${b.name}</b> - ${b.phone} - Products: ${b.products?.length||0} - Sales: ${b.sales?.length||0}</div>`).join('') || 'No businesses yet';
-    document.getElementById('myBizLabel').innerText='You see ALL businesses';
-  } else {
-    document.getElementById('myBizLabel').innerText='You see ONLY: '+(myBiz?myBiz.name:'');
-    if(myBiz) document.getElementById('bizTitle').innerText='My Business: '+myBiz.name;
-  }
-  if(!myBiz) return;
-  // Worker must NOT see buying price / profit
-  let isWorker = currentUser.role==='worker';
-  document.getElementById('prodList').innerHTML = (myBiz.products||[]).map(p=>`<div>📦 ${p.name} - Stock: ${p.qty} - Sell: ${p.sell} ${isWorker?'':'| Buy: '+p.buy+' | Profit: '+(p.sell-p.buy)}</div>`).join('');
-  document.getElementById('saleProd').innerHTML = (myBiz.products||[]).map(p=>`<option value="${p.id}">${p.name} (${p.qty})</option>`).join('');
-  document.getElementById('salesList').innerHTML = (myBiz.sales||[]).slice(-10).reverse().map(s=>`<div>✅ ${s.prod} x${s.qty} = ${s.total} - ${s.date}</div>`).join('');
-}
-
-// Auto-login if already logged in as developer? No, ask login each time for safety
-</script>
-</body>
-</html>
+function syncDown(){if(!db) return; setStatus('Refreshing...'); db.ref('businesses').once('value').then(s=>{let v=s.val(); if(currentUser.role==='developer') businesses=v?Object.values(v):[]; else {let one=v? v[currentUser.bizId]:null; if(one){let i=businesses.findIndex(b=>b.id===one.id); if(i>=0) businesses[i]=one; else businesses.push(one);}} render(); setStatus('✅ Connected');});}
+function downloadBackup(){let biz=getMyBiz(); if(!biz) return; let csv='Product,Buy,Sell,Qty\n'+(biz.products||[]).map(p=>[p.name,p.buy,p.sell,p.qty].join(',')).join('\n')+'\n\nSales\nProduct,Qty,Total,Type,Date\n'+(biz.sales||[]).map(s=>[s.prod,s.qty,s.total,s.type,s.date].join(',')).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='UDBMS-'+biz.name+'-'+todayStr()+'.csv'; a.click();}
+function updateNet(){let on=navigator.onLine; document.getElementById('netDot').className='dot'+(on?' on':''); document.getElementById('netTxt').innerText=on?'ONLINE':'OFFLINE';}
+window.addEventListener('online',updateNet); window.addEventListener('offline',updateNet); updateNet(); showTab('d');
+</script></body></html>
