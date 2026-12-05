@@ -2,25 +2,28 @@
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UDBMS</title>
 <style>
-body{font-family:Arial;margin:0;background:#f0f2f5;padding-bottom:80px}
-.top{background:#0a6b2e;color:#fff;padding:14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #0001}
-button{background:#0a6b2e;color:#fff;border:0;padding:11px 14px;border-radius:9px;font-weight:700;width:100%;margin-top:6px}
-button.sec{background:#eee;color:#111}
-input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;box-sizing:border-box}
-.bizItem{display:flex;gap:10px;align-items:center;background:#fff;margin:8px 0;padding:12px;border-radius:12px}
-.small{font-size:12px;color:#666}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial;margin:0;background:#eef2f7;padding-bottom:90px;color:#111}
+.top{background:linear-gradient(135deg,#0a6b2e,#00c853);color:#fff;padding:16px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 4px 15px #0003;border-radius:0 0 18px 18px}
+.card{background:#fff;margin:12px;padding:16px;border-radius:18px;box-shadow:0 4px 14px #0001}
+button{background:linear-gradient(135deg,#0a6b2e,#00c853);color:#fff;border:0;padding:13px;border-radius:12px;font-weight:800;width:100%;margin-top:8px;font-size:15px;box-shadow:0 3px 8px #0a6b2e44}
+button:active{transform:scale(0.98)}
+button.sec{background:#eef2f7;color:#111;box-shadow:none}
+input,select{width:100%;padding:13px;margin:7px 0;border:1.5px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:15px;outline:none}
+input:focus{border-color:#0a6b2e;background:#fff}
+.bizItem{display:flex;gap:12px;align-items:center;background:#f8fafc;margin:10px 0;padding:13px;border-radius:16px;border:1px solid #eef2f7}
+.small{font-size:12px;color:#64748b}
 .row{display:flex;gap:8px}.row>*{flex:1}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd}
-.nav div{flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:700;color:#666}
-.nav div.on{color:#0a6b2e;border-top:3px solid #0a6b2e}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding-bottom:6px;border-radius:18px 18px 0 0;box-shadow:0 -4px 15px #0001}
+.nav div{flex:1;text-align:center;padding:12px 0 6px;font-size:12px;font-weight:700;color:#94a3b8}
+.nav div.on{color:#0a6b2e}
+.stat{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);padding:14px;border-radius:14px;text-align:center}
 .hidden{display:none}
-.stat{background:#e8f5e9;padding:12px;border-radius:10px;text-align:center}
 </style></head><body>
 <div class="top"><span>UDBMS • <span id="who">Guest</span></span><span id="syncTxt" style="font-size:11px">● Syncing...</span></div>
 
 <div id="loginPage" class="card">
-<h2 style="margin:0">Welcome</h2><p class="small">Login to your business</p>
+<h2 style="margin:0">Welcome 👋</h2><p class="small">Login to your business</p>
 <input id="lPhone" placeholder="Phone e.g 0700000000" inputmode="numeric">
 <input id="lPass" type="password" placeholder="Password">
 <button onclick="doLogin()">Login</button>
@@ -28,9 +31,8 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-r
 </div>
 
 <div id="appPage" class="hidden">
-<!-- DASHBOARD -->
 <div id="pgDash">
-<div class="card"><b>Dashboard</b><div class="row" style="margin-top:10px">
+<div class="card"><b>Dashboard ✨</b><div class="row" style="margin-top:10px">
 <div class="stat"><div id="stBiz" style="font-size:20px;font-weight:800">0</div><div class="small">Businesses</div></div>
 <div class="stat"><div id="stProd" style="font-size:20px;font-weight:800">0</div><div class="small">Products</div></div>
 <div class="stat"><div id="stSales" style="font-size:20px;font-weight:800">0</div><div class="small">Sales</div></div>
@@ -41,9 +43,8 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-r
 <div class="card"><b>Recent Sales</b><div id="recentSales"></div></div>
 </div>
 
-<!-- BUSINESSES -->
 <div id="pgBiz" class="hidden">
-<div class="card"><b>Business List</b><div id="bizList"></div></div>
+<div class="card"><b>Business List 🏪</b><div id="bizList"></div></div>
 <div id="devArea" class="card hidden"><b>Create Business</b>
 <input id="bName" placeholder="Business Name e.g MUTEGEKI MICHAEL">
 <input id="bPhone" placeholder="Owner Phone e.g 0700000000">
@@ -51,7 +52,6 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-r
 <button onclick="createBiz()">Create Business</button></div>
 </div>
 
-<!-- PRODUCTS / SELL -->
 <div id="pgProd" class="hidden">
 <div class="card"><b id="prodTitle">Products</b>
 <input id="pName" placeholder="Product Name">
@@ -61,23 +61,20 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-r
 <div id="prodList" style="margin-top:10px"></div></div>
 </div>
 
-<!-- WORKERS -->
 <div id="pgWork" class="hidden">
-<div class="card"><b>Workers</b><div id="workList"></div>
+<div class="card"><b>Workers 👷</b><div id="workList"></div>
 <input id="wName" placeholder="Worker Name"><input id="wPhone" placeholder="Worker Phone"><input id="wPass" placeholder="Worker Password">
 <button onclick="addWorker()">Add Worker</button></div>
 </div>
 
-<!-- CUSTOMERS -->
 <div id="pgCust" class="hidden">
-<div class="card"><b>Customers</b><div id="custList"></div>
+<div class="card"><b>Customers 👥</b><div id="custList"></div>
 <input id="cName" placeholder="Customer Name"><input id="cPhone" placeholder="Customer Phone">
 <button onclick="addCustomer()">Add Customer</button></div>
 </div>
 
-<!-- PROFILE -->
 <div id="pgProf" class="hidden">
-<div class="card"><b>Profile</b><p id="profInfo"></p>
+<div class="card"><b>Profile 👤</b><p id="profInfo"></p>
 <input id="newPass" placeholder="New Main Password (Developer only)">
 <button onclick="changePass()">Change Password</button>
 <button class="sec" onclick="logout()">Logout</button></div>
@@ -96,129 +93,54 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-r
 <script>
 const FIREBASE_URL="https://udbms-3c853-default-rtdb.firebaseio.com/udbms.json";
 let DB={biz:[],pass:'TADEO-2026'};
-let currentUser=null;
-let firstPullDone=false;
-let curBizId=null;
-
+let currentUser=null, firstPullDone=false, curBizId=null;
 function saveLocal(){localStorage.setItem('udbms',JSON.stringify(DB));}
 function saveToCloud(){
-  if(!firstPullDone) return; // NEVER push before first pull down
+  if(!firstPullDone) return;
   document.getElementById('syncTxt').innerText='● Syncing...';
   fetch(FIREBASE_URL,{method:'PUT',body:JSON.stringify(DB)}).then(()=>{document.getElementById('syncTxt').innerText='● Synced';}).catch(()=>{document.getElementById('syncTxt').innerText='● Offline';});
 }
 function saveAll(){saveLocal();saveToCloud();}
-
-// PULL DOWN FIRST - FAST THEN UP
 async function load(){
   try{
-    let r=await fetch(FIREBASE_URL);
-    let cloud=await r.json();
-    if(cloud && cloud.biz && cloud.biz.length>0){
-      DB=cloud; saveLocal();
-      document.getElementById('syncTxt').innerText='● Synced - '+DB.biz.length+' businesses';
-    }else{
-      let s=localStorage.getItem('udbms');
-      if(s){let l=JSON.parse(s); if(l && l.biz && l.biz.length>0) DB=l;}
-      document.getElementById('syncTxt').innerText='● Synced';
-    }
-  }catch(e){
-    let s=localStorage.getItem('udbms'); if(s) DB=JSON.parse(s);
-    document.getElementById('syncTxt').innerText='● Offline - Using phone';
-  }
-  firstPullDone=true; // NOW safe to push up
-  // Auto re-pull every 30 sec to keep fast sync down
-  setInterval(async()=>{
-    try{let r=await fetch(FIREBASE_URL); let c=await r.json(); if(c && c.biz && c.biz.length>=DB.biz.length){DB=c; saveLocal(); renderAll();}}catch(e){}
-  },30000);
+    let r=await fetch(FIREBASE_URL); let cloud=await r.json();
+    if(cloud && cloud.biz && cloud.biz.length>0){DB=cloud; saveLocal(); document.getElementById('syncTxt').innerText='● Synced - '+DB.biz.length+' businesses';}
+    else{let s=localStorage.getItem('udbms'); if(s){let l=JSON.parse(s); if(l && l.biz && l.biz.length>0) DB=l;} document.getElementById('syncTxt').innerText='● Synced';}
+  }catch(e){let s=localStorage.getItem('udbms'); if(s) DB=JSON.parse(s); document.getElementById('syncTxt').innerText='● Offline - Using phone';}
+  firstPullDone=true;
+  setInterval(async()=>{try{let r=await fetch(FIREBASE_URL); let c=await r.json(); if(c && c.biz && c.biz.length>=DB.biz.length){DB=c; saveLocal(); renderAll();}}catch(e){}},30000);
 }
 function isDev(){return currentUser && currentUser.role==='dev';}
-function curBiz(){
-  if(isDev()) return DB.biz.find(b=>b.id===curBizId) || DB.biz[0];
-  if(currentUser && currentUser.bizId) return DB.biz.find(b=>b.id===currentUser.bizId);
-  return DB.biz[0];
-}
+function curBiz(){if(isDev()) return DB.biz.find(b=>b.id===curBizId)||DB.biz[0]; if(currentUser && currentUser.bizId) return DB.biz.find(b=>b.id===currentUser.bizId); return DB.biz[0];}
 function doLogin(){
-  let ph=document.getElementById('lPhone').value.trim();
-  let ps=document.getElementById('lPass').value.trim();
+  let ph=document.getElementById('lPhone').value.trim(); let ps=document.getElementById('lPass').value.trim();
   if(ph==='0700000000' && ps===DB.pass){currentUser={role:'dev',name:'Developer'};}
-  else{
-    let b=DB.biz.find(x=>x.phone===ph);
-    if(b && ps===DB.pass){currentUser={role:'owner',name:b.name,bizId:b.id}; curBizId=b.id;}
-    else{
-      let found=null, fb=null;
-      for(let bb of DB.biz){let w=(bb.workers||[]).find(x=>x.phone===ph && x.pass===ps); if(w){found=w; fb=bb; break;}}
-      if(found){currentUser={role:'worker',name:found.name,bizId:fb.id}; curBizId=fb.id;}
-      else{alert('Wrong phone or password'); return;}
-    }
-  }
-  document.getElementById('loginPage').classList.add('hidden');
-  document.getElementById('appPage').classList.remove('hidden');
-  document.getElementById('who').innerText=currentUser.name;
-  document.getElementById('devArea').classList.toggle('hidden',!isDev());
-  showPg('Dash'); renderAll();
+  else{let b=DB.biz.find(x=>x.phone===ph); if(b && ps===DB.pass){currentUser={role:'owner',name:b.name,bizId:b.id}; curBizId=b.id;}
+  else{let found=null,fb=null; for(let bb of DB.biz){let w=(bb.workers||[]).find(x=>x.phone===ph && x.pass===ps); if(w){found=w; fb=bb; break;}} if(found){currentUser={role:'worker',name:found.name,bizId:fb.id}; curBizId=fb.id;} else{alert('Wrong phone or password'); return;}}}
+  document.getElementById('loginPage').classList.add('hidden'); document.getElementById('appPage').classList.remove('hidden');
+  document.getElementById('who').innerText=currentUser.name; document.getElementById('devArea').classList.toggle('hidden',!isDev()); showPg('Dash'); renderAll();
 }
 function logout(){location.reload();}
-function showPg(p){
-  ['Dash','Biz','Prod','Work','Cust','Prof'].forEach(x=>{
-    document.getElementById('pg'+x).classList.toggle('hidden',x!==p);
-    document.getElementById('n'+x).classList.toggle('on',x===p);
-  });
-  renderAll();
-}
+function showPg(p){['Dash','Biz','Prod','Work','Cust','Prof'].forEach(x=>{document.getElementById('pg'+x).classList.toggle('hidden',x!==p); document.getElementById('n'+x).classList.toggle('on',x===p);}); renderAll();}
 function openBiz(id){curBizId=id; showPg('Prod');}
-function createBiz(){
-  let n=document.getElementById('bName').value.trim(), ph=document.getElementById('bPhone').value.trim(), t=document.getElementById('bType').value.trim()||'Shop';
-  if(!n||!ph){alert('Name + Phone needed'); return;}
-  let b={id:Date.now(),name:n,phone:ph,type:t,products:[],workers:[],customers:[],sales:[]};
-  DB.biz.push(b); curBizId=b.id; saveAll(); renderAll(); alert('Created: '+n);
-  document.getElementById('bName').value=''; document.getElementById('bPhone').value='';
-}
-function addProduct(){
-  let b=curBiz(); if(!b){alert('Create business first'); return;}
-  let n=document.getElementById('pName').value.trim(); if(!n) return;
-  b.products.push({id:Date.now(),name:n,buy:+document.getElementById('pBuy').value||0,sell:+document.getElementById('pSell').value||0,qty:+document.getElementById('pQty').value||0});
-  saveAll(); renderAll();
-}
-function sell(id){
-  let b=curBiz(); let p=b.products.find(x=>x.id===id); if(!p||p.qty<=0){alert('Out of stock'); return;}
-  p.qty--; b.sales.push({name:p.name,price:p.sell,date:new Date().toLocaleString(),by:currentUser.name});
-  saveAll(); renderAll();
-}
-function addWorker(){
-  let b=curBiz(); if(!b) return;
-  b.workers=b.workers||[]; b.workers.push({name:document.getElementById('wName').value,phone:document.getElementById('wPhone').value,pass:document.getElementById('wPass').value});
-  saveAll(); renderAll();
-}
-function addCustomer(){
-  let b=curBiz(); if(!b) return;
-  b.customers=b.customers||[]; b.customers.push({name:document.getElementById('cName').value,phone:document.getElementById('cPhone').value});
-  saveAll(); renderAll();
-}
-function changePass(){
-  if(!isDev()){alert('Only Developer'); return;}
-  let np=document.getElementById('newPass').value.trim(); if(!np) return;
-  DB.pass=np; saveAll(); alert('Password changed to: '+np);
-}
-function downloadBackup(){
-  let blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
-  let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='UDBMS-BACKUP-'+Date.now()+'.json'; a.click();
-}
+function createBiz(){let n=document.getElementById('bName').value.trim(), ph=document.getElementById('bPhone').value.trim(), t=document.getElementById('bType').value.trim()||'Shop'; if(!n||!ph){alert('Name + Phone needed'); return;} let b={id:Date.now(),name:n,phone:ph,type:t,products:[],workers:[],customers:[],sales:[]}; DB.biz.push(b); curBizId=b.id; saveAll(); renderAll(); alert('Created: '+n); document.getElementById('bName').value=''; document.getElementById('bPhone').value='';}
+function addProduct(){let b=curBiz(); if(!b){alert('Create business first'); return;} let n=document.getElementById('pName').value.trim(); if(!n) return; b.products.push({id:Date.now(),name:n,buy:+document.getElementById('pBuy').value||0,sell:+document.getElementById('pSell').value||0,qty:+document.getElementById('pQty').value||0}); saveAll(); renderAll();}
+function sell(id){let b=curBiz(); let p=b.products.find(x=>x.id===id); if(!p||p.qty<=0){alert('Out of stock'); return;} p.qty--; b.sales.push({name:p.name,price:p.sell,date:new Date().toLocaleString(),by:currentUser.name}); saveAll(); renderAll();}
+function addWorker(){let b=curBiz(); if(!b) return; b.workers=b.workers||[]; b.workers.push({name:document.getElementById('wName').value,phone:document.getElementById('wPhone').value,pass:document.getElementById('wPass').value}); saveAll(); renderAll();}
+function addCustomer(){let b=curBiz(); if(!b) return; b.customers=b.customers||[]; b.customers.push({name:document.getElementById('cName').value,phone:document.getElementById('cPhone').value}); saveAll(); renderAll();}
+function changePass(){if(!isDev()){alert('Only Developer'); return;} let np=document.getElementById('newPass').value.trim(); if(!np) return; DB.pass=np; saveAll(); alert('Password changed to: '+np);}
+function downloadBackup(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='UDBMS-BACKUP-'+Date.now()+'.json'; a.click();}
 function renderAll(){
   let myBiz=isDev()?DB.biz:DB.biz.filter(b=>b.id===currentUser.bizId);
-  document.getElementById('stBiz').innerText=DB.biz.length;
-  let totalProd=0,totalSales=0; DB.biz.forEach(b=>{totalProd+=(b.products||[]).length; totalSales+=(b.sales||[]).length;});
-  document.getElementById('stProd').innerText=totalProd; document.getElementById('stSales').innerText=totalSales;
-  document.getElementById('dashInfo').innerText=isDev()?('Developer - All businesses. Main Password: '+DB.pass):('Business: '+(curBiz()?curBiz().name:'')); 
+  document.getElementById('stBiz').innerText=DB.biz.length; let tp=0,ts=0; DB.biz.forEach(b=>{tp+=(b.products||[]).length; ts+=(b.sales||[]).length;}); document.getElementById('stProd').innerText=tp; document.getElementById('stSales').innerText=ts;
+  document.getElementById('dashInfo').innerText=isDev()?('Developer - All businesses. Main Password: '+DB.pass):('Business: '+(curBiz()?curBiz().name:''));
   document.getElementById('profInfo').innerText='Logged in as: '+(currentUser?currentUser.name:'')+' | Role: '+(currentUser?currentUser.role:'');
-  // BUSINESS LIST - Developer sees Name + Phone + Password
   document.getElementById('bizList').innerHTML=myBiz.length===0?'<p class="small">No business yet</p>':myBiz.map(b=>'<div class="bizItem" onclick="openBiz('+b.id+')"><div style="background:#e8f5e9;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">🏪</div><div style="flex:1"><b>'+b.name+'</b><br><span class="small">'+b.type+' • Active • '+(b.products||[]).length+' products</span>'+(isDev()?'<br><span style="font-size:13px;color:#0a6b2e;font-weight:700">📞 '+b.phone+' • 🔑 '+DB.pass+'</span>':'')+'</div><div>›</div></div>').join('');
-  let b=curBiz();
-  document.getElementById('prodTitle').innerText='Products - '+(b?b.name:'');
+  let b=curBiz(); document.getElementById('prodTitle').innerText='Products - '+(b?b.name:'');
   document.getElementById('prodList').innerHTML=!b?'<p class="small">No business</p>':(b.products||[]).map(p=>'<div class="bizItem"><div style="flex:1"><b>'+p.name+'</b><br><span class="small">Sell: '+p.sell+(isDev()||currentUser.role==='owner'?' • Buy: '+p.buy:'')+' • Qty: '+p.qty+'</span></div><button style="width:auto" onclick="sell('+p.id+')">Sell</button></div>').join('')||'<p class="small">No products yet</p>';
   document.getElementById('workList').innerHTML=!b?'':(b.workers||[]).map(w=>'<div>• '+w.name+' - 📞 '+w.phone+(isDev()?' • 🔑 '+w.pass:'')+'</div>').join('')||'<p class="small">No workers</p>';
   document.getElementById('custList').innerHTML=!b?'':(b.customers||[]).map(c=>'<div>• '+c.name+' - '+c.phone+'</div>').join('')||'<p class="small">No customers</p>';
-  let allSales=[]; DB.biz.forEach(bb=>(bb.sales||[]).forEach(s=>allSales.push(s.name+' - '+s.price+' - '+s.by)));
-  document.getElementById('recentSales').innerHTML=allSales.slice(-5).reverse().map(s=>'<div>• '+s+'</div>').join('')||'<p class="small">No sales yet</p>';
+  let allSales=[]; DB.biz.forEach(bb=>(bb.sales||[]).forEach(s=>allSales.push(s.name+' - '+s.price+' - '+s.by))); document.getElementById('recentSales').innerHTML=allSales.slice(-5).reverse().map(s=>'<div>• '+s+'</div>').join('')||'<p class="small">No sales yet</p>';
 }
 load();
 </script></body></html>
