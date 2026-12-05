@@ -1,121 +1,155 @@
-<!DOCTYPE html>
-<html><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UDBMS</title>
-<style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f1f5f9;padding-bottom:80px}
-.top{background:linear-gradient(135deg,#0f172a,#2563eb);color:#fff;padding:14px;position:sticky;top:0;z-index:10}
-.top h1{margin:0;font-size:22px}.top p{margin:4px 0 0;font-size:12px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ef4444}.dot.on{background:#22c55e}
-.card{background:#fff;margin:12px;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-input,select{width:100%;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:10px;background:#f8fafc;font-size:15px}
-.btn{width:100%;padding:13px;margin-top:10px;border:none;border-radius:12px;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;font-weight:900;cursor:pointer;font-size:15px}
-.bGreen{background:linear-gradient(135deg,#16a34a,#22c55e)} .bDark{background:linear-gradient(135deg,#0f172a,#475569)} .bOrange{background:linear-gradient(135deg,#d97706,#f59e0b)} .bRed{background:linear-gradient(135deg,#dc2626,#f87171)} .bGrey{background:linear-gradient(135deg,#64748b,#94a3b8)}
-.tabs{display:flex;gap:8px;margin:12px}.tab{flex:1;padding:12px;border:none;border-radius:10px;background:#e2e8f0;font-weight:900;cursor:pointer}.tab.active{background:linear-gradient(135deg,#0f172a,#2563eb);color:#fff}
-.small{font-size:12px;color:#475569}.row{display:flex;gap:8px}.row>*{flex:1}
-.kpi{display:flex;gap:8px}.kpi div{flex:1;background:#eef2ff;padding:12px;border-radius:12px;text-align:center}.kpi b{font-size:18px;display:block}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UDBMS • Uganda Digital Business Managing System</title><style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial}body{margin:0;background:#f6f2d8;padding-bottom:90px}
+.top{background:#0a6b2e;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px} .top b{font-size:17px;line-height:1.2}
+.card{background:#fff;margin:12px;border-radius:16px;padding:14px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+input,select{width:100%;padding:13px;margin:7px 0;border:2px solid #e8e8e8;border-radius:12px;font-size:15px}
+button{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:16px;margin:7px 0;cursor:pointer}
+.yellow{background:#ffd500;color:#0a4d2e} .green{background:#0a8a3c;color:#fff} .greenDark{background:#0a5c2e;color:#fff} .red{background:#e53935;color:#fff}
+.hidden{display:none}
+.welcome{background:linear-gradient(180deg,#0a4d2e 0%,#0a8a3c 35%,#c9b51a 70%,#0a4d2e 100%);min-height:100vh;padding:22px 14px;text-align:center;color:#fff}
+.logoBox{border:5px solid #ffd500;border-radius:24px;background:linear-gradient(180deg,#0a4d2e,#0e6e2e);padding:18px}
+.logoBox h1{color:#ffd500;font-size:42px;margin:2px;letter-spacing:2px}
+.welcome h2{font-size:34px;line-height:1.05;margin:18px 0 6px;text-shadow:0 3px 0 rgba(0,0,0,.25)} .welcome h2 span{background:#0a3d1f;padding:2px 12px;border-radius:12px}
+.profitCard{background:#ffd500;border:3px solid #0a6b2e;border-radius:16px;padding:14px} .profitCard b{font-size:38px;color:#0a4d2e}
+.typeRow{display:flex;gap:8px;flex-wrap:wrap} .typeRow div{flex:1;min-width:30%;background:#fffbe6;border:2px solid #0a8a3c;border-radius:12px;padding:10px;text-align:left;font-weight:700;color:#0a4d2e;cursor:pointer}
+.bizItem{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #eee;border-radius:14px;padding:10px;margin:8px 0;cursor:pointer}
+.stockGreen{background:#0a6b2e;color:#fff;border-radius:14px;padding:14px}
+.stockGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px} .stockCard{background:#fff;border:2px solid #eee;border-radius:14px;padding:12px;position:relative;overflow:hidden}
+.actionGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px} .actionGrid button{padding:16px;font-size:15px}
+.orderPage{background:#0a4d2e;min-height:100vh;padding:12px} .orderItem{background:#0a5c2e;border:2px solid #ffd500;border-radius:14px;padding:12px;margin:10px 0;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;z-index:99} .nav button{background:#fff;color:#555;font-size:12px;padding:10px 2px} .nav button.on{color:#0a6b2e}
+.small{font-size:13px;color:#555} .pill{background:#fff;border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center}
+.badge{background:#e8f5e9;color:#0a6b2e;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:700}
+.suggestBox{border:2px solid #0a8a3c;border-radius:12px;background:#fff;overflow:hidden;margin:-4px 0 8px} .suggestItem{padding:12px;border-bottom:1px solid #eee;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.commonBox{background:#fffbe6;border:2px solid #ffd500;border-radius:14px;padding:10px;margin:8px 0} .commonItem{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:9px;margin:6px 0}
+.syncBox{background:#e8f5e9;border:2px solid #0a8a3c;border-radius:14px;padding:12px;margin:12px}
 </style></head><body>
-<div class="top"><h1>UDBMS</h1><p><span id="netDot" class="dot"></span> <span id="netTxt"></span> • <span id="syncStatus"></span><br><span id="welcome"></span></p></div>
 
-<div id="loginBox" class="card">
-<h2 style="margin:0">Login</h2>
-<select id="role"><option value="developer">Developer</option><option value="owner">Business Owner</option><option value="worker">Worker</option></select>
-<input id="phone" placeholder="Phone">
-<input id="pass" type="password" placeholder="Password">
-<button class="btn" onclick="doLogin()">LOGIN</button>
-</div>
+<div id="welcomePage" class="welcome">
+<div class="logoBox"><div style="font-size:50px">🏪 👑 🇺🇬</div><h1>UDBMS</h1><p style="margin:2px;font-size:12px">Your Business Profit Is In Your Hands With UDBMS<br>UGANDA DIGITAL BUSINESS MANAGING SYSTEM</p><div style="font-size:42px">🤲 📈</div></div>
+<h2><span>✨ TADEO WELCOMES<br>YOU ✨</span><br>UGANDA DIGITAL<br>BUSINESS<br>MANAGING SYSTEM</h2>
+<p style="font-weight:700">Your Business Profit Is In Your Hands With UDBMS</p>
+<button class="yellow" onclick="goLogin()" style="font-size:20px;padding:16px">🔒 LOGIN</button>
+<button class="yellow" onclick="goLogin()" style="font-size:14px">📱 REAL APP - No Chrome! Install UDBMS APK!</button>
+<p>Don't have account? 📞 Call Tadeo: <b style="background:#ffd500;color:#000;padding:3px 10px;border-radius:20px">0745 245711</b></p>
+<p>⭐ Created by Tadeo • Uganda • Trusted ⭐</p></div>
 
-<div id="main" style="display:none">
-<div class="tabs">
-<button class="tab active" id="tabD" onclick="showTab('d')">📊 Dashboard</button>
-<button class="tab" id="tabP" onclick="showTab('p')">📦 Products</button>
-<button class="tab" id="tabS" onclick="showTab('s')">💰 Sales</button>
-<button class="tab" id="tabM" onclick="showTab('m')">⚙️ Manage</button>
-</div>
+<div id="loginPage" class="hidden" style="background:linear-gradient(180deg,#0a4d2e,#0a8a3c,#c9b51a);min-height:100vh;padding:20px 14px">
+<div class="card"><div style="text-align:center"><div style="font-size:40px">👑 🏪</div><h1 style="color:#0a4d2e;margin:0">UDBMS</h1><p>Your Business Profit Is In Your Hands</p></div>
+<label>👤 Username</label><input id="uName" value="tadeoabooki@gmail.com"><label>🔒 Password</label><input id="uPass" type="password" placeholder="Enter password"><label>Login As</label><select id="uRole"><option>Developer</option><option>Business Owner</option><option>Worker</option></select><button class="yellow" onclick="doLogin()">🚀 LOGIN</button><button onclick="forgotPass()" style="background:#fff;border:2px solid #ffd500">🔑 Forgot? Reset to TADEO-2026</button><div id="loginMsg"></div></div>
+<button class="yellow" onclick="showWelcome()">← Back to Welcome</button></div>
 
-<div id="pageD">
-<div id="devBox" class="card" style="display:none">
-<h3 style="margin:0">+ Create Business</h3>
-<input id="bizName" placeholder="Business Name"><input id="bizPhone" placeholder="Owner Phone"><input id="bizPass" placeholder="Owner Password">
-<input id="workerPhone" placeholder="Worker Phone"><input id="workerPass" placeholder="Worker Password">
-<button class="btn bGreen" onclick="createBusiness()">Create Business</button>
-<h3>All Businesses</h3><div id="allBiz"></div>
-</div>
-<div class="card"><h3 style="margin:0">📊 <span id="bizTitle">My Business</span></h3><div class="kpi" style="margin-top:10px">
-<div>Stock Value<b id="kStock">0</b></div><div>Today Sales<b id="kToday">0</b></div><div>Total Sales<b id="kTotal">0</b></div>
-</div><div class="kpi" style="margin-top:8px">
-<div>Profit<b id="kProfit">0</b></div><div>Expenses<b id="kExp">0</b></div><div>Debtors<b id="kDebt">0</b></div>
+<div id="appPage" class="hidden">
+<div class="top"><div style="background:#ffd500;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px">🏪</div><b>UGANDA Business<br>Managing System</b><div style="margin-left:auto;font-size:14px;background:#ffd500;color:#0a4d2e;padding:4px 10px;border-radius:20px;font-weight:800" id="roleBadge"></div></div>
+
+<div id="pDash"><div class="card" style="border:2px solid #ffd500"><p style="margin:0;font-weight:700">Welcome, <span id="welcomeName">Mr. Tadeo</span></p><p class="small" style="margin:2px" id="welcomeSub">Electronics Store • Kampala, Uganda</p>
+<div class="profitCard"><div>🍃 Daily Profit</div><b id="dashProfit">45,000 UGX</b><br><span class="small">Today • <span id="todayDate"></span></span><button class="greenDark" id="createBizBtn" onclick="show('Biz');document.getElementById('bName').focus()">+ Create New Business</button></div></div>
+
+<div class="syncBox"><b>☁️ AUTO SYNC - No Code!</b><p class="small" style="margin:4px 0">Status: <b id="syncStatus">OFF - Paste Cloud Link</b></p><input id="cloudUrl" placeholder="Paste Firebase URL here: https://...firebaseio.com"><button class="green" onclick="saveCloud()">💾 SAVE CLOUD + TURN AUTO SYNC ON</button><button class="yellow" onclick="manualSyncNow()">🔄 SYNC NOW</button><p class="small">After you save once, all phones auto-sync every 10 sec. You need internet.</p></div>
+
+<div class="card" id="chooseTypeCard"><b>Choose Type:</b><div class="typeRow" style="margin-top:8px">
+<div onclick="quickType('Agricultural Store - Maize, Beans, G-nuts, Coffee, Sorghum')">🌾 Agricultural<br>Store</div>
+<div onclick="quickType('General Shop')">🏪 General<br>Shop</div>
+<div onclick="quickType('Drug Shop')">💊 Drug<br>Shop</div>
+<div onclick="quickType('Electronics')">📱<br>Electronics</div>
+<div onclick="quickType('Agrovet')">🐄<br>Agrovet</div>
+<div onclick="quickType('General Hardware')">🔧<br>Hardware</div>
+<div onclick="quickType('Motorcycle & Car Spare Parts')">🏍️ Spare<br>Parts</div>
 </div></div>
-<div class="card"><h3 style="margin:0">💸 Add Expense</h3><input id="expName" placeholder="Expense"><input id="expAmt" type="number" placeholder="Amount"><button class="btn bOrange" onclick="addExpense()">Save Expense</button><div id="expList"></div></div>
-<div class="card"><h3 style="margin:0">🧾 Debtors</h3><input id="debName" placeholder="Customer Name"><input id="debAmt" type="number" placeholder="Amount Owed"><button class="btn bDark" onclick="addDebtor()">Add Debtor</button><div id="debList"></div></div>
-</div>
+<div class="card"><h3 style="margin:4px 0">My Businesses list <span style="float:right;font-size:13px;font-weight:400;color:#0a6b2e;cursor:pointer" onclick="show('Biz')">See all ›</span></h3><div id="bizList"></div>
+<h3>Search by Date</h3><div class="pill">📅 <input type="date" id="searchDate" style="border:0;margin:0;padding:6px"> <button class="green" style="width:48px;margin:0" onclick="searchByDate()">🔍</button></div><div id="searchRes"></div>
+<div class="stockGreen"><b>📊 Stock Overview</b><div style="display:flex;justify-content:space-between;margin-top:8px;text-align:center"><div>In Stock<br><b id="inStock">128 items</b></div><div style="color:#ffd500">Low Stock<br><b id="lowStock">7 items</b></div><div style="color:#ffd500">Out of Stock<br><b id="outStock">3 items</b></div></div><button class="yellow" onclick="show('Stock')" style="margin-top:10px">View All Stock →</button></div>
+<h3>Quick Actions</h3><div class="actionGrid"><button class="yellow" onclick="show('Stock')">+ Add Product</button><button class="yellow" onclick="show('Stock')">🧑‍🌾 Buy from Farmer</button><button class="green" onclick="show('Order')">🛍️ Sell to Customer</button><button class="yellow" onclick="window.print()">🖨️ Print Receipt</button></div></div></div>
 
-<div id="pageP" style="display:none">
-<div class="card"><h3 style="margin:0">📦 Add Product</h3>
-<input id="prodName" placeholder="Product Name"><div class="row"><input id="prodBuy" type="number" placeholder="Buying Price"><input id="prodSell" type="number" placeholder="Selling Price"></div><input id="prodQty" type="number" placeholder="Quantity"><button class="btn bGreen" onclick="addProduct()">Add Product</button></div>
-<div class="card"><h3 style="margin:0">📦 Stock List</h3><input id="prodSearch" placeholder="Search product..." oninput="render()"><div id="prodList"></div></div>
-</div>
+<div id="pBiz" class="hidden"><div class="card"><h2>🏪 Businesses — See All</h2><p class="small" id="bizPageNote">Tap any business › to open its FULL PAGE!</p><div id="createBizForm"><label>Business Name</label><input id="bName" placeholder="e.g. MUTEGEKI MICHAEL"><label>Owner</label><input id="bOwner" placeholder="Owner name"><label>Phone</label><input id="bPhone" placeholder="07..."><label>Type — 7 Types</label><select id="bType"><option>Drug Shop</option><option>Electronics</option><option>Agricultural Store - Maize, Beans, G-nuts, Coffee, Sorghum</option><option>Agrovet</option><option>General Shop</option><option>General Hardware</option><option>Motorcycle & Car Spare Parts</option></select><label>Workers - Developer Decides</label><select id="bWorkers"><option value="2">Small - 2 Workers</option><option value="5">Medium - 5 Workers</option><option value="10">Big - 10 Workers</option></select><label>Bargaining %</label><input id="bBargain" type="number" value="10"><button class="green" onclick="createBusiness()">+ Create New Business</button></div><div id="bizList2"></div><div id="workerSection"><h3>👷 Add Worker</h3><select id="wBiz"></select><input id="wName" placeholder="Worker name"><input id="wPhone" placeholder="Worker phone"><input id="wPass" placeholder="Worker password"><button class="yellow" onclick="addWorker()">Add Worker</button><div id="workerList"></div></div></div></div>
 
-<div id="pageS" style="display:none">
-<div class="card"><h3 style="margin:0">💰 Make Sale</h3><select id="saleProd"></select><input id="saleQty" type="number" value="1" placeholder="Qty"><select id="saleType"><option value="Cash">Cash</option><option value="Credit">Credit / Debt</option></select><button class="btn" onclick="makeSale()">SELL NOW</button></div>
-<div class="card"><h3 style="margin:0">🧾 Sales History</h3><input id="saleSearch" placeholder="Search sales..." oninput="render()"><div id="salesList"></div></div>
-<div class="card"><button class="btn bGrey" onclick="downloadBackup()">⬇️ Download Backup CSV</button><button class="btn bRed" onclick="logout()">Logout</button></div>
-</div>
+<div id="pDetail" class="hidden"><div class="card"><button class="greenDark" onclick="show('Dash')">← Back to Dashboard</button><div id="bizDetail"></div></div></div>
 
-<div id="pageM" style="display:none">
-<div class="card"><h3 style="margin:0">⚙️ Manage</h3><p class="small" id="manageInfo"></p><button class="btn bGrey" onclick="syncDown()">⬇️ Refresh</button><button class="btn bRed" onclick="logout()">Logout</button></div>
-</div>
-</div>
+<div id="pStock" class="hidden"><div class="card"><h2>📦 Stock Overview</h2><div class="stockGrid" id="stockGrid"></div>
+<h3>➕ Add Product — Fast Stocking!</h3>
+<select id="sBiz" onchange="renderStock()"></select>
+<div id="commonBox"></div>
+<label>Product Name</label>
+<input id="pName" placeholder="Type product name... e.g. Brake Pads" oninput="showSuggest()" autocomplete="off">
+<div id="suggestBox"></div>
+<input id="pBuy" type="number" placeholder="Your Buying Price UGX — PRIVATE"><input id="pSell" type="number" placeholder="Your Selling Price UGX — PRIVATE"><input id="pQty" type="number" placeholder="Quantity"><button class="green" onclick="addProduct()">+ Add Product</button>
+<div id="stockList"></div><div id="salesList"></div></div></div>
 
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<div id="pOrder" class="hidden"><div class="orderPage"><button class="green" onclick="show('Stock')">+ ADD TO ORDER LIST</button><div class="card"><b style="color:#ffd500">🧾 Current Order List - <span id="orderCount">0</span> items</b><div id="orderList"></div>
+<button class="yellow" style="font-size:19px">TOTAL: USh <span id="orderTotal">0</span></button><p style="color:#fff" id="orderProfitRow">💰 Total Profit: <b>USh <span id="orderProfit">0</span></b></p><p style="color:#fff">💵 Customer Paid (USh)</p><input id="custPaid" type="number" value="0" oninput="calcChange()" style="background:#0a3d1f;color:#fff;border:2px solid #ffd500"><p style="color:#fff">Change to give back: USh <span id="changeBack">0</span></p><button class="yellow" onclick="finishOrder()">✅ FINISH & PRINT 1 RECEIPT</button><button class="red" onclick="clearOrder()">🗑️ Clear Order List</button></div><h3 style="color:#ffd500">🧾 All Sales History</h3><div id="allSales" style="color:#fff"></div></div></div>
+
+<div id="pProfile" class="hidden"><div class="card"><h2>👤 Profile</h2><p>Username: <b id="profUser"></b><br>Role: <b id="profRole"></b><br>Business: <b id="profBiz"></b></p><label>New Password</label><input id="newPass" type="password" placeholder="New password"><button class="green" onclick="changePass()">Change Password</button><button class="greenDark" onclick="logout()">Logout</button></div></div>
+
+<div style="height:30px"></div>
+<div class="nav"><button id="nDash" class="on" onclick="show('Dash')">🏠<br>Dashboard</button><button id="nBiz" onclick="show('Biz')">🏪<br>Businesses</button><button id="nStock" onclick="show('Stock')">📦<br>Stock</button><button id="nProfile" onclick="show('Profile')">👤<br>Profile</button></div></div>
+
 <script>
-const firebaseConfig={apiKey:"AIzaSyC9wBXfjOCPNC632r9dv_cuJu2WgLulCgM",authDomain:"udbms-3c853.firebaseapp.com",databaseURL:"https://udbms-3c853-default-rtdb.firebaseio.com",projectId:"udbms-3c853",storageBucket:"udbms-3c853.firebasestorage.app",messagingSenderId:"5773460470",appId:"1:5773460470:web:a0a8268e410427d2013dd7",measurementId:"G-DP3DL9BB5P"};
-let db=null; try{firebase.initializeApp(firebaseConfig); db=firebase.database();}catch(e){}
-let businesses=[], currentUser=null;
-function showTab(t){['d','p','s','m'].forEach(x=>{document.getElementById('page'+x.toUpperCase()).style.display=(x===t?'block':'none');document.getElementById('tab'+x.toUpperCase()).classList.toggle('active',x===t);});}
-function setStatus(t){document.getElementById('syncStatus').innerText=t;}
-function todayStr(){return new Date().toISOString().slice(0,10);}
-function getMyBiz(){if(!currentUser) return null; if(currentUser.role==='developer') return businesses[0]||null; return businesses.find(b=>b.id===currentUser.bizId)||null;}
-function pushToCloud(){if(!currentUser) return; if(currentUser.role==='developer'){db.ref('businesses').set(businesses);}else{let m=getMyBiz(); if(m) db.ref('businesses/'+m.id).set(m);} setStatus('✅ Synced');}
-function listenCloud(){if(!currentUser) return; if(currentUser.role==='developer'){db.ref('businesses').on('value',snap=>{let v=snap.val(); businesses=v?Object.values(v):[]; render(); setStatus('✅ Connected');});}else{db.ref('businesses/'+currentUser.bizId).on('value',snap=>{let v=snap.val(); if(v){let i=businesses.findIndex(b=>b.id===v.id); if(i>=0) businesses[i]=v; else businesses.push(v);} render(); setStatus('✅ Connected');});}}
-function doLogin(){let role=document.getElementById('role').value; let phone=document.getElementById('phone').value.trim(); let pass=document.getElementById('pass').value.trim();
-if(role==='developer'){if(phone==='0770000000'&&pass==='admin123'){currentUser={role:'developer',name:'Developer'}; startApp();}else alert('Wrong login'); return;}
-db.ref('businesses').once('value').then(snap=>{let list=Object.values(snap.val()||{}); let found=null, isWorker=false;
-for(let b of list){if(b.phone===phone&&b.pass===pass){found=b; break;} if(b.workerPhone===phone&&b.workerPass===pass){found=b; isWorker=true; break;}}
-if(!found){alert('Not found'); return;}
-currentUser={role:isWorker?'worker':'owner',bizId:found.id,name:found.name}; businesses=list; startApp();});}
-function startApp(){document.getElementById('loginBox').style.display='none'; document.getElementById('main').style.display='block'; document.getElementById('welcome').innerText=currentUser.name+' ('+currentUser.role+')'; document.getElementById('devBox').style.display=currentUser.role==='developer'?'block':'none'; showTab('d'); db.ref('businesses').off(); listenCloud(); render();}
-function logout(){try{db.ref('businesses').off();}catch(e){} location.reload();}
-function createBusiness(){let n=document.getElementById('bizName').value.trim(); let p=document.getElementById('bizPhone').value.trim(); let pw=document.getElementById('bizPass').value.trim(); if(!n||!p||!pw) return; let b={id:'biz_'+Date.now(),name:n,phone:p,pass:pw,workerPhone:document.getElementById('workerPhone').value.trim(),workerPass:document.getElementById('workerPass').value.trim(),products:[],sales:[],expenses:[],debtors:[],created:todayStr()}; businesses.push(b); pushToCloud(); render();}
-function addProduct(){let biz=getMyBiz(); if(!biz) return; let n=document.getElementById('prodName').value.trim(); if(!n) return; biz.products=biz.products||[]; biz.products.push({id:Date.now(),name:n,buy:+document.getElementById('prodBuy').value||0,sell:+document.getElementById('prodSell').value||0,qty:+document.getElementById('prodQty').value||0}); pushToCloud(); render();}
-function makeSale(){let biz=getMyBiz(); if(!biz) return; let pid=document.getElementById('saleProd').value; let q=+document.getElementById('saleQty').value||1; let p=(biz.products||[]).find(x=>x.id==pid); if(!p) return; if(p.qty<q){alert('Not enough stock'); return;} p.qty-=q; biz.sales=biz.sales||[]; let type=document.getElementById('saleType').value; let total=p.sell*q; biz.sales.push({prod:p.name,qty:q,total:total,type:type,date:todayStr(),time:new Date().toLocaleString()}); if(type==='Credit'){biz.debtors=biz.debtors||[]; biz.debtors.push({name:'Customer - '+p.name,amt:total,date:todayStr(),paid:false});} pushToCloud(); render();}
-function addExpense(){let biz=getMyBiz(); if(!biz) return; let n=document.getElementById('expName').value.trim(); let a=+document.getElementById('expAmt').value||0; if(!n) return; biz.expenses=biz.expenses||[]; biz.expenses.push({name:n,amt:a,date:todayStr()}); pushToCloud(); render();}
-function addDebtor(){let biz=getMyBiz(); if(!biz) return; let n=document.getElementById('debName').value.trim(); let a=+document.getElementById('debAmt').value||0; if(!n) return; biz.debtors=biz.debtors||[]; biz.debtors.push({name:n,amt:a,date:todayStr(),paid:false}); pushToCloud(); render();}
-function payDebtor(i){let biz=getMyBiz(); biz.debtors[i].paid=true; pushToCloud(); render();}
-function delProduct(id){let biz=getMyBiz(); biz.products=biz.products.filter(x=>x.id!==id); pushToCloud(); render();}
-function render(){if(!currentUser) return; let biz=getMyBiz(); let isWorker=currentUser.role==='worker';
-if(currentUser.role==='developer'){document.getElementById('allBiz').innerHTML=businesses.map(b=>`<div>🏪 <b>${b.name}</b> - ${b.phone} - Products:${(b.products||[]).length} Sales:${(b.sales||[]).length}</div>`).join('')||'No businesses'; document.getElementById('manageInfo').innerText='Developer - All businesses';}
-else{document.getElementById('manageInfo').innerText='Business: '+biz.name;}
-if(!biz) return; document.getElementById('bizTitle').innerText=biz.name;
-let stockVal=(biz.products||[]).reduce((s,p)=>s+p.buy*p.qty,0);
-let todaySales=(biz.sales||[]).filter(s=>s.date===todayStr()).reduce((s,x)=>s+x.total,0);
-let totalSales=(biz.sales||[]).reduce((s,x)=>s+x.total,0);
-let profit=(biz.sales||[]).reduce((s,x)=>{let p=(biz.products||[]).find(pp=>pp.name===x.prod); return s+(p? (p.sell-p.buy)*x.qty : 0);},0);
-let expTotal=(biz.expenses||[]).reduce((s,x)=>s+x.amt,0);
-let debtTotal=(biz.debtors||[]).filter(d=>!d.paid).reduce((s,x)=>s+x.amt,0);
-document.getElementById('kStock').innerText=stockVal; document.getElementById('kToday').innerText=todaySales; document.getElementById('kTotal').innerText=totalSales;
-document.getElementById('kProfit').innerText=isWorker?'***':profit; document.getElementById('kExp').innerText=expTotal; document.getElementById('kDebt').innerText=debtTotal;
-let q=(document.getElementById('prodSearch').value||'').toLowerCase();
-document.getElementById('prodList').innerHTML=(biz.products||[]).filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<div>📦 ${p.name} - Stock:${p.qty} - Sell:${p.sell} ${isWorker?'':'| Buy:'+p.buy+' | Profit:'+(p.sell-p.buy)} <button onclick="delProduct(${p.id})">Delete</button></div>`).join('')||'No products';
-document.getElementById('saleProd').innerHTML=(biz.products||[]).map(p=>`<option value="${p.id}">${p.name} (${p.qty}) - ${p.sell}</option>`).join('');
-let sq=(document.getElementById('saleSearch').value||'').toLowerCase();
-document.getElementById('salesList').innerHTML=(biz.sales||[]).slice(-20).reverse().filter(s=>(s.prod+' '+s.type).toLowerCase().includes(sq)).map(s=>`<div>✅ ${s.prod} x${s.qty} = ${s.total} (${s.type}) - ${s.time||s.date}</div>`).join('')||'No sales';
-document.getElementById('expList').innerHTML=(biz.expenses||[]).slice(-10).reverse().map(e=>`<div>💸 ${e.name} - ${e.amt} - ${e.date}</div>`).join('');
-document.getElementById('debList').innerHTML=(biz.debtors||[]).map((d,i)=>`<div>🧾 ${d.name} - ${d.amt} - ${d.paid?'PAID ✅':'OWING'} ${!d.paid?`<button onclick="payDebtor(${i})">Mark Paid</button>`:''}</div>`).join('')||'No debtors';
-}
-function syncDown(){if(!db) return; setStatus('Refreshing...'); db.ref('businesses').once('value').then(s=>{let v=s.val(); if(currentUser.role==='developer') businesses=v?Object.values(v):[]; else {let one=v? v[currentUser.bizId]:null; if(one){let i=businesses.findIndex(b=>b.id===one.id); if(i>=0) businesses[i]=one; else businesses.push(one);}} render(); setStatus('✅ Connected');});}
-function downloadBackup(){let biz=getMyBiz(); if(!biz) return; let csv='Product,Buy,Sell,Qty\n'+(biz.products||[]).map(p=>[p.name,p.buy,p.sell,p.qty].join(',')).join('\n')+'\n\nSales\nProduct,Qty,Total,Type,Date\n'+(biz.sales||[]).map(s=>[s.prod,s.qty,s.total,s.type,s.date].join(',')).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='UDBMS-'+biz.name+'-'+todayStr()+'.csv'; a.click();}
-function updateNet(){let on=navigator.onLine; document.getElementById('netDot').className='dot'+(on?' on':''); document.getElementById('netTxt').innerText=on?'ONLINE':'OFFLINE';}
-window.addEventListener('online',updateNet); window.addEventListener('offline',updateNet); updateNet(); showTab('d');
+let DB=JSON.parse(localStorage.getItem('udbms_v11')||'{"biz":[],"sales":[],"workers":[],"pass":"TADEO-2026","order":[]}');
+let CUR={role:'Developer',name:'Mr. Tadeo',bizId:null,phone:''};
+// --- AUTO SYNC ---
+let CLOUD_URL = localStorage.getItem('udbms_cloud')||'';
+let LAST_SYNC = 0;
+function cloudEndpoint(){ if(!CLOUD_URL) return null; let u=CLOUD_URL.trim().replace(/\/$/,''); if(!u.startsWith('http')) return null; return u + '/udbms.json'; }
+function setSyncStatus(t){ let el=document.getElementById('syncStatus'); if(el) el.innerText=t; }
+async function pushToCloud(){ let ep=cloudEndpoint(); if(!ep) return; try{ DB._updated = Date.now(); await fetch(ep,{method:'PUT',body:JSON.stringify(DB)}); setSyncStatus('✅ AUTO SYNC ON - Last push '+new Date().toLocaleTimeString()); }catch(e){ setSyncStatus('⚠️ No Internet - Will retry'); } }
+async function pullFromCloud(){ let ep=cloudEndpoint(); if(!ep) return; try{ let r=await fetch(ep); let data=await r.json(); if(data && data.biz && data._updated && data._updated > (DB._updated||0)){ DB=data; save(); renderAll(); setSyncStatus('✅ AUTO SYNC ON - Pulled '+new Date().toLocaleTimeString()); } }catch(e){} }
+async function manualSyncNow(){ if(!CLOUD_URL){ alert('Paste your Firebase URL first!'); return; } await pushToCloud(); await pullFromCloud(); alert('✅ SYNC DONE!'); }
+function saveCloud(){ let v=document.getElementById('cloudUrl').value.trim(); if(!v || !v.includes('firebaseio.com')){ alert('Paste correct Firebase URL! Example: https://udbms-tadeo-default-rtdb.firebaseio.com'); return; } CLOUD_URL=v; localStorage.setItem('udbms_cloud',v); setSyncStatus('✅ AUTO SYNC ON - Saved!'); pushToCloud(); alert('✅ AUTO SYNC ON! Now all phones with same link will auto-sync!'); }
+setInterval(async ()=>{ if(CLOUD_URL){ await pullFromCloud(); } }, 10000);
+function save(){localStorage.setItem('udbms_v11',JSON.stringify(DB)); if(CLOUD_URL){ pushToCloud(); } }
+function $(id){return document.getElementById(id)}
+function visibleBiz(){if(CUR.role==='Developer') return DB.biz; if(CUR.bizId) return DB.biz.filter(b=>b.id==CUR.bizId); return [];}
+function canSeeProfit(){return CUR.role!=='Worker';}
+let CATALOG={
+'Electronics':['Samsung A05 Smartphone 5G 128GB','Samsung A14 Smartphone 4G 128GB','Samsung A54 Smartphone 5G 256GB','Tecno Spark 10 128GB','Tecno Camon 20 256GB','Itel A60 32GB','Itel P40 64GB','Infinix Hot 30 128GB','Infinix Note 30 256GB','iPhone 11 128GB','iPhone 13 128GB','Samsung Charger Fast Charge 25W','Tecno Charger','USB Cable Type-C','Earphones Bluetooth','Smart TV 32 Inch','Smart TV 43 Inch','Solar Panel 100W','Solar Battery 100Ah','Solar Lamp','Power Bank 20000mAh','Memory Card 32GB','Memory Card 64GB','Phone Cover','Screen Guard'],
+'Drug Shop':['Paracetamol 500mg x20','Panadol Extra','Amoxicillin 500mg Capsules','Ciprofloxacin 500mg','Metronidazole 400mg','Coartem 24 Tablets (AL)','ORS - Oral Rehydration Salts','Vitamin C 100mg','Multivitamin Syrup','Iron Tablets (Ferrous Sulphate)','Folic Acid 5mg','Ibuprofen 400mg','Cetirizine 10mg - Allergy','Omeprazole 20mg','Albendazole 400mg - Deworming','Cough Syrup - Benylin','Plaster / Bandage','Surgical Spirit','Cotton Wool','Gloves - Examination','Malaria Test Kit','Pregnancy Test Kit'],
+'Agricultural Store - Maize, Beans, G-nuts, Coffee, Sorghum':['Maize Seed Longe 5 - 2kg','Maize Seed Longe 10H - 2kg','Maize Seed Bazooka - 2kg','Maize Grain - 100kg Bag','Beans NABE 15 - 10kg','Beans K132 - 10kg','G-nuts - Serenut 4 - 5kg','Coffee - Robusta Kiboko 1kg','Coffee - Arabica FAQ 1kg','Sorghum - Epuripur - 5kg','Sorghum - Sekedo - 5kg','Millet - 5kg','Soybean - Maksoy 3N - 5kg','Fertilizer NPK 17-17-17 50kg','Fertilizer UREA 50kg','Fertilizer DAP 50kg','Pesticide - Rocket','Herbicide - Roundup','Tarpaulin - Grain Drying','Sacks - 100kg','Weighing Scale','Moisture Meter'],
+'Agrovet':['Dewormer - Albendazole 10% 1L','Tick Spray - Amitraz 12.5%','Newcastle Vaccine - 100 Doses','Gumboro Vaccine','Chicken Feed - Starter 25kg','Chicken Feed - Growers 25kg','Chicken Feed - Layers Mash 25kg','Broiler Feed - Finisher 25kg','Dairy Meal 50kg','Mineral Block - Lick','Oxytetracycline 20% Injection','Penicillin Injection','Multivitamin Injection - AD3E','Wound Spray - Alu Spray','Ear Tags - 50pcs','Milk Can 20L','Egg Tray - 30 Eggs','Day Old Chicks - Broiler','Day Old Chicks - Layer'],
+'General Shop':['Sugar - Kakira 1kg','Salt - Fine 1kg','Cooking Oil - Fortune 1L','Cooking Oil - Sunseed 3L','Rice - Basmati 5kg','Posho - Maize Flour 5kg','Wheat Flour - Azam 2kg','Soap - Mukwano Bar','Soap - Omo 500g','Detergent - Omo 1kg','Toilet Paper - 4 Rolls','Matchbox','Candles - Pack','Biscuits - Britania','Soda - Coca Cola 500ml','Soda - Fanta 500ml','Water - Rwenzori 500ml','Milk - Fresh Dairy 500ml','Tea Leaves - Kakira 250g','Bread - Supa Loaf','Eggs - Tray 30','Royco - Mchuzi Mix','Blue Band - 500g','Colgate - 140g','Vaseline - 100g'],
+'General Hardware':['Cement - Tororo 50kg','Cement - Hima 50kg','Iron Sheets - GCI 10ft','Iron Sheets - Versatile 12ft','Iron Bars - Y12','Nails - 3 Inch 1kg','Nails - 4 Inch 1kg','Wire Mesh - Chicken Wire','Barbed Wire','Paint - Plascon 4L White','Paint Brush 4 Inch','Plywood - 6mm','Timber - 4x2','Door - Steel Door','Padlock - 50mm','Hinges - 4 Inch','PVC Pipes - 3 Inch','Tap - Kitchen Tap','Toilet Set - Complete','Wheelbarrow','Hoe - Forked','Panga - Machete','Spade','Hammer'],
+'Motorcycle & Car Spare Parts':['--- MOTORCYCLE - BODA BODA ---','Engine Oil - Shell Advance 1L','Engine Oil - Total Hi-Perf 1L','Engine Oil - Castrol 1L','Brake Pads - Front - Bajaj Boxer','Brake Pads - Rear - Bajaj Boxer','Brake Shoes - TVS HLX','Clutch Cable - Bajaj Boxer','Clutch Cable - TVS HLX','Accelerator Cable - Bajaj','Brake Cable - Bajaj','Chain - 428 - Bajaj Boxer','Chain + Sprocket Set - Bajaj Boxer','Front Sprocket 15T','Rear Sprocket 42T','Tyre - Front 2.75-18','Tyre - Rear 3.00-18','Tube - 2.75-18','Tube - 3.00-18','Spark Plug - NGK','Spark Plug - Bajaj','Battery - 12V 5Ah','Battery - 12V 7Ah','Headlight Bulb - Bajaj','Headlight Assembly - Bajaj Boxer','Indicator - Front Left','Indicator - Front Right','Mirror - Left','Mirror - Right','Speedometer Cable','Speedometer Assembly','Shock Absorber - Rear - Bajaj','Front Fork Seal','Air Filter - Bajaj Boxer','Air Filter - TVS HLX','Fuel Filter','Carburetor - Bajaj Boxer','Carburetor Kit','Ignition Coil','CDI Unit - Bajaj','Starter Motor - Bajaj','Horn - 12V','Seat - Bajaj Boxer','Mudguard - Front','Mudguard - Rear','Carrier - Rear','Crash Guard - Bajaj','Handle Bar','Lever - Clutch','Lever - Brake','Footrest - Rear','Exhaust - Silencer - Bajaj','--- CAR SPARE PARTS ---','Engine Oil - Total Quartz 5W-30 4L','Engine Oil - Shell Helix 5W-30 4L','Oil Filter - Toyota Corolla','Oil Filter - Toyota Premio','Oil Filter - Toyota Wish','Oil Filter - Nissan Note','Air Filter - Toyota Corolla','Air Filter - Toyota Premio','Air Filter - Toyota Land Cruiser','Fuel Filter - Toyota','Brake Pads - Front - Toyota Corolla','Brake Pads - Front - Toyota Premio','Brake Pads - Rear - Toyota','Brake Disc - Front','Brake Drum - Rear','Shock Absorber - Front - Corolla','Shock Absorber - Rear - Premio','Shock Absorber - Land Cruiser','Ball Joint - Lower','Ball Joint - Upper','Tie Rod End','Rack End','CV Joint - Outer','CV Boot','Timing Belt - Toyota','Timing Chain Kit','Water Pump - Toyota','Radiator - Corolla','Radiator - Premio','Thermostat','Alternator Belt','Fan Belt','Spark Plugs - Iridium - Set 4','Ignition Coil - Toyota','Battery - 12V 70Ah','Battery - 12V 45Ah','Headlight Bulb - H4','Headlight - Corolla','Tail Light - Premio','Side Mirror - Left','Side Mirror - Right','Wiper Blade 22 Inch','Wiper Blade 18 Inch','Clutch Kit - Toyota','Clutch Plate','Pressure Plate','Wheel Bearing - Front','Hub - Front','Suspension Bush Kit','Stabilizer Link','Fuel Pump - Toyota','Starter Motor - Toyota','Alternator - Toyota','AC Compressor','AC Filter - Cabin','Windscreen - Front','Door Handle - Outer']
+};
+function getCatalogFor(biz){if(!biz) return [];if(CATALOG[biz.type]) return CATALOG[biz.type];return [];}
+function renderCommon(){let biz=DB.biz.find(x=>x.id==$('sBiz').value);let box=$('commonBox');if(!biz){box.innerHTML='';return;}let list=getCatalogFor(biz);let already=biz.products.map(p=>p.name);let toShow=list.filter(n=>!already.includes(n));let icon=biz.type.includes('Spare')?'🏍️':biz.type.includes('Electronics')?'📱':biz.type.includes('Drug')?'💊':biz.type.includes('Agric')?'🌾':biz.type.includes('Agrovet')?'🐄':biz.type.includes('Hardware')?'🔧':'🏪';
+box.innerHTML='<div style="font-weight:800;color:#0a4d2e">'+icon+' ⚡ Common Products for '+biz.type+' — Tap to add FAST!</div><p class="small" style="margin:4px 0">Tap any product → Name fills → Just add YOUR price + quantity!</p>'+toShow.slice(0,30).map(n=>'<div class="commonItem"><b style="flex:1">'+n+'</b><button class="green" style="width:auto;padding:8px 14px;margin:0;font-size:13px" onclick="pickCommon(\''+n.replace(/'/g,"\\'")+'\')">+ Use This</button></div>').join('');}
+function pickCommon(name){$('pName').value=name;$('suggestBox').innerHTML='';$('pBuy').focus();window.scrollTo(0,document.getElementById('pBuy').offsetTop-80);}
+function goLogin(){$('welcomePage').classList.add('hidden');$('loginPage').classList.remove('hidden')} function showWelcome(){$('loginPage').classList.add('hidden');$('welcomePage').classList.remove('hidden')}
+function forgotPass(){alert('RESET: TADEO-2026');$('uPass').value='TADEO-2026';DB.pass='TADEO-2026';save();}
+function doLogin(){let u=$('uName').value.trim(),p=$('uPass').value,r=$('uRole').value; if(u==='tadeoabooki@gmail.com'&&p===DB.pass&&r==='Developer'){CUR={role:'Developer',name:'Mr. Tadeo',bizId:null,phone:u};showApp();return;} let w=DB.workers.find(x=>x.phone===u&&x.pass===p); if(w&&r==='Worker'){CUR={role:'Worker',name:w.name,bizId:w.bizId,phone:u};showApp();return;} let b=DB.biz.find(x=>x.phone===u); if(b&&p===DB.pass&&r==='Business Owner'){CUR={role:'Business Owner',name:b.owner,bizId:b.id,phone:u};showApp();return;} $('loginMsg').innerHTML='<div style="background:#ffebee;padding:10px;border-radius:10px;color:#b71c1c;font-weight:700">Wrong Password / Wrong Role! Check phone + role. Tap Forgot to reset to TADEO-2026</div>';}
+function showApp(){$('loginPage').classList.add('hidden');$('appPage').classList.remove('hidden');$('welcomeName').innerText=CUR.name;$('profUser').innerText=CUR.name;$('profRole').innerText=CUR.role;$('roleBadge').innerText=CUR.role;let my=visibleBiz();$('profBiz').innerText=my.length?my.map(x=>x.name).join(', '):'All Businesses';$('welcomeSub').innerText=my.length===1?my[0].type+' • '+my[0].name : (CUR.role==='Developer'?'All Businesses • Uganda':'My Business');let isDev=CUR.role==='Developer';$('createBizBtn').style.display=isDev?'block':'none';$('chooseTypeCard').style.display=isDev?'block':'none';$('createBizForm').style.display=isDev?'block':'none';$('workerSection').style.display=isDev?'block':'none';$('bizPageNote').innerText=isDev?'Tap any business › to open its FULL PAGE!':'You see ONLY your business. You cannot see other businesses.';$('orderProfitRow').style.display=canSeeProfit()?'block':'none';if(CUR.role==='Worker'){$('pBuy').style.display='none';}else{$('pBuy').style.display='block';}if(CLOUD_URL){$('cloudUrl').value=CLOUD_URL; setSyncStatus('✅ AUTO SYNC ON'); pullFromCloud();}renderAll();}
+function logout(){location.reload()} function show(p){['Dash','Biz','Stock','Profile','Order','Detail'].forEach(x=>{let el=$('p'+x); if(el) el.classList.add('hidden'); let n=$('n'+x); if(n) n.classList.remove('on')}); let pg=$('p'+p); if(pg) pg.classList.remove('hidden'); let nav=$('n'+p); if(nav) nav.classList.add('on'); if(p==='Dash')$('nDash').classList.add('on'); if(p==='Stock') renderStock();}
+function changePass(){if(!$('newPass').value)return alert('Type new password');if(CUR.role==='Developer'){DB.pass=$('newPass').value;save();alert('Password changed to: '+DB.pass)}else{alert('Only Developer can change main password. Ask Tadeo.');}}
+function quickType(t){if(CUR.role!=='Developer')return alert('Only Developer can create business');show('Biz');$('bType').value=t;alert('✅ You chose: '+t+'\nNow type Business Name and tap Create!');}
+function createBusiness(){if(CUR.role!=='Developer')return alert('Only Developer can create business. Ask Tadeo.');let b={id:Date.now(),name:$('bName').value||'MUTEGEKI MICHAEL',owner:$('bOwner').value||'MUTEGEKI MICHAEL',phone:$('bPhone').value||'0700000000',type:$('bType').value,workers:+$('bWorkers').value,bargain:+$('bBargain').value||10,products:[]};DB.biz.push(b);save();renderAll();alert('✅ Business Created: '+b.name+'\nType: '+b.type);show('Dash');}
+function addWorker(){if(CUR.role!=='Developer')return alert('Only Developer can add worker');let biz=DB.biz.find(x=>x.id==$('wBiz').value);if(!biz)return alert('Create business first');let c=DB.workers.filter(x=>x.bizId==biz.id).length;if(c>=biz.workers){alert('ERROR! Worker limit '+biz.workers+' reached!');return;}DB.workers.push({bizId:biz.id,name:$('wName').value,phone:$('wPhone').value,pass:$('wPass').value||'1234'});save();renderAll();alert('Worker Added!');}
+function getAllProductNames(){let all=[];visibleBiz().forEach(b=>{b.products.forEach(p=>{if(p.name&&!all.includes(p.name)) all.push(p.name)});});Object.values(CATALOG).flat().forEach(n=>{if(!all.includes(n)) all.push(n)});return all;}
+function showSuggest(){let q=$('pName').value.trim().toLowerCase();let box=$('suggestBox');if(q.length<2){box.innerHTML='';return;}let all=getAllProductNames().filter(n=>n.toLowerCase().includes(q));if(!all.length){box.innerHTML='';return;}box.innerHTML='<div style="background:#0a6b2e;color:#fff;padding:8px;font-weight:700;font-size:13px">💡 Found — Tap to select:</div>'+all.slice(0,10).map(n=>'<div class="suggestItem" onclick="pickSuggest(\''+n.replace(/'/g,"\\'")+'\')"><b>'+n+'</b><span style="color:#0a6b2e;font-size:13px">Tap to use →</span></div>').join('');}
+function pickSuggest(name){$('pName').value=name;$('suggestBox').innerHTML='';$('pBuy').focus();}
+function addProduct(){let biz=DB.biz.find(x=>x.id==$('sBiz').value);if(!biz)return alert('Select business');if(CUR.role!=='Developer'&&biz.id!=CUR.bizId)return alert('You can only add to YOUR business');let pr={id:Date.now(),name:$('pName').value,buy:+$('pBuy').value||0,sell:+$('pSell').value,qty:+$('pQty').value};if(!pr.name||!pr.sell)return alert('Fill product name + selling price');biz.products.push(pr);save();$('pName').value='';$('pBuy').value='';$('pSell').value='';$('pQty').value='';$('suggestBox').innerHTML='';renderAll();alert('✅ Product Added: '+pr.name);}
+function openBiz(id){if(CUR.role!=='Developer'&&id!=CUR.bizId)return alert('You can only open YOUR business');let b=DB.biz.find(x=>x.id==id);if(!b)return;let sales=DB.sales.filter(s=>s.biz===b.name);let tot=sales.reduce((a,s)=>a+s.price,0),prof=sales.reduce((a,s)=>a+s.profit,0);let profitHtml=canSeeProfit()?'<div class="profitCard"><b>'+prof.toLocaleString()+' UGX Profit</b><br>Total Sales: '+tot.toLocaleString()+' UGX<br>Products: '+b.products.length+' | Workers: '+DB.workers.filter(w=>w.bizId==b.id).length+' / '+b.workers+' | Bargaining: '+b.bargain+'%</div>':'<div class="profitCard"><b>Total Sales: '+tot.toLocaleString()+' UGX</b><br>Products: '+b.products.length+'</div>';$('bizDetail').innerHTML='<h2>'+b.name+'</h2><p>'+b.type+' • Active</p>'+profitHtml+'<h3>Products</h3>'+b.products.map(p=>'<div class="bizItem"><b>'+p.name+'</b> - '+p.qty+' pcs - Sell '+p.sell+'</div>').join('')+'<button class="green" onclick="show(\'Stock\')">📦 Go to Stock →</button><button class="yellow" onclick="show(\'Order\')">🛍️ Sell to Customer →</button><button class="greenDark" onclick="show(\'Dash\')">← Back to Dashboard</button>';show('Detail');}
+function renderAll(){
+$('todayDate').innerText=new Date().toDateString().slice(4);
+let myBiz=visibleBiz();let myNames=myBiz.map(b=>b.name);
+let today=new Date().toISOString().slice(0,10);let ts=DB.sales.filter(s=>myNames.includes(s.biz)&&s.date===today);let tp=ts.reduce((a,s)=>a+s.profit,0);if(canSeeProfit()){$('dashProfit').innerText=tp.toLocaleString()+' UGX';}else{$('dashProfit').innerText='--- HIDDEN ---';}
+let totalQty=myBiz.reduce((a,b)=>a+b.products.reduce((x,p)=>x+p.qty,0),0);$('inStock').innerText=totalQty+' items';$('lowStock').innerText=myBiz.reduce((a,b)=>a+b.products.filter(p=>p.qty>0&&p.qty<5).length,0)+' items';$('outStock').innerText=myBiz.reduce((a,b)=>a+b.products.filter(p=>p.qty===0).length,0)+' items';
+let icon=b=>b.type.includes('Spare')?'🏍️':b.type.includes('Agric')?'🌾':b.type.includes('Electronics')?'📱':b.type.includes('Drug')?'💊':b.type.includes('Agrovet')?'🐄':b.type.includes('Hardware')?'🔧':'🏪';
+let html=myBiz.map(b=>'<div class="bizItem" onclick="openBiz('+b.id+')"><div style="background:#e8f5e9;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px">'+icon(b)+'</div><div style="flex:1"><b>'+b.name+'</b><br><span class="small">'+b.type+' • Active</span></div><div style="font-size:22px">›</div></div>').join('');
+$('bizList').innerHTML=html||'<p class="small">No business yet. Ask Developer Tadeo to create for you.</p>'; $('bizList2').innerHTML=html||'<p class="small">No business assigned to you yet.</p>';
+let wList=CUR.role==='Developer'?DB.workers:DB.workers.filter(w=>w.bizId==CUR.bizId);
+$('wBiz').innerHTML=myBiz.map(b=>'<option value="'+b.id+'">'+b.name+'</option>').join('');$('sBiz').innerHTML=myBiz.map(b=>'<option value="'+b.id+'">'+b.name+'</option>').join('');$('workerList').innerHTML=wList.map(w=>'<div class="bizItem">'+w.name+' - '+w.phone+'</div>').join('');
+renderStock();renderOrder();}
+function renderStock(){let biz=DB.biz.find(x=>x.id==$('sBiz').value);if(!biz){$('stockGrid').innerHTML='';$('commonBox').innerHTML='';return;}
+renderCommon();
+$('stockGrid').innerHTML=biz.products.map(p=>'<div class="stockCard">'+p.name+'<br><b>'+p.qty+' pcs</b><br><span class="badge">In Stock</span></div>').join('')||'No stock yet';
+let showBuy=CUR.role!=='Worker';
+$('stockList').innerHTML=biz.products.map(p=>'<div class="bizItem"><b>'+p.name+'</b> - Stock: '+p.qty+(showBuy?' - Buy: '+p.buy:'')+' - Sell: '+p.sell+' <button class="green" style="width:auto;padding:8px 12px;margin:0" onclick="addToOrder('+p.id+','+biz.id+')">+ Add to Order</button></div>').join('');
+$('salesList').innerHTML=DB.sales.filter(s=>s.biz===biz.name).map(s=>'<div class="bizItem">'+s.prod+' x'+s.qty+' = '+s.price.toLocaleString()+'</div>').join('');}
+function addToOrder(pid,bid){let biz=DB.biz.find(x=>x.id==bid);let pr=biz.products.find(x=>x.id==pid);DB.order.push({name:pr.name,qty:1,price:pr.sell,profit:pr.sell-pr.buy,biz:biz.name});save();renderOrder();show('Order');}
+function renderOrder(){let tot=DB.order.reduce((a,o)=>a+o.price*o.qty,0),prof=DB.order.reduce((a,o)=>a+o.profit*o.qty,0);$('orderCount').innerText=DB.order.length;$('orderTotal').innerText=tot.toLocaleString();$('orderProfit').innerText=prof.toLocaleString();$('orderList').innerHTML=DB.order.map((o,i)=>'<div class="orderItem"><div><b>'+o.name+'</b><br><span style="font-size:13px">'+o.qty+' x 1 Piece</span></div><div style="text-align:right"><b>USh '+o.price.toLocaleString()+'</b><br><button class="red" style="width:auto;padding:6px 10px;font-size:13px;margin:4px 0 0" onclick="removeOrder('+i+')">✕ Remove</button></div></div>').join('')||'<p style="color:#fff">No items yet</p>';calcChange();let myNames=visibleBiz().map(b=>b.name);$('allSales').innerHTML=DB.sales.filter(s=>myNames.includes(s.biz)).map(s=>s.date+' - '+s.prod+' x'+s.qty+' = '+s.price.toLocaleString()).join('<br>')||'No sales yet';}
+function removeOrder(i){DB.order.splice(i,1);save();renderOrder()} function clearOrder(){DB.order=[];save();renderOrder()}
+function calcChange(){let paid=+$('custPaid').value||0, tot=DB.order.reduce((a,o)=>a+o.price*o.qty,0);$('changeBack').innerText=(paid-tot).toLocaleString();}
+function finishOrder(){if(!DB.order.length)return alert('Order empty');let tot=DB.order.reduce((a,o)=>a+o.price*o.qty,0),prof=DB.order.reduce((a,o)=>a+o.profit*o.qty,0);if(prof<0&&CUR.role==='Developer'){alert('ERROR! LOSS! NEVER print receipt with loss! BLOCKED!');return;}DB.order.forEach(o=>{DB.sales.push({biz:o.biz,prod:o.name,qty:o.qty,price:o.price*o.qty,profit:o.profit*o.qty,date:new Date().toISOString().slice(0,10)});});DB.order=[];save();renderAll();alert('✅ Receipt Printed! Total: '+tot.toLocaleString()+' Profit: '+prof.toLocaleString());}
+function searchByDate(){let d=$('searchDate').value;if(!d)return alert('Select date first!');let myNames=visibleBiz().map(b=>b.name);let list=DB.sales.filter(s=>s.date===d&&myNames.includes(s.biz));let tot=list.reduce((a,s)=>a+s.price,0),prof=list.reduce((a,s)=>a+s.profit,0);$('searchRes').innerHTML='<div class="bizItem"><b>'+d+'</b> - Sales: '+list.length+' - Total: '+tot.toLocaleString()+(canSeeProfit()?' - Profit: '+prof.toLocaleString():'')+'<br>'+list.map(s=>s.prod+' x'+s.qty+' = '+s.price.toLocaleString()).join('<br>')+'</div>';}
+if(DB.biz.length===0){DB.biz.push({id:1,name:'MUTEGEKI MICHAEL',owner:'MUTEGEKI MICHAEL',phone:'0700000000',type:'Electronics',workers:5,bargain:10,products:[{id:1,name:'Samsung A05 Smartphone 5G 128GB',buy:400000,sell:500000,qty:15}]});DB.biz.push({id:2,name:'TADEO DRUG SHOP',owner:'TADEO',phone:'0745245711',type:'Drug Shop',workers:2,bargain:10,products:[]});save();}
+renderAll();
 </script></body></html>
