@@ -88,6 +88,7 @@ let CLOUD_URL = 'https://udbms-3c853-default-rtdb.firebaseio.com';
 function cloudEndpoint(){ if(!CLOUD_URL) return null; let u=CLOUD_URL.trim().replace(/\/$/,''); if(!u.startsWith('http')) return null; return u + '/udbms.json'; }
 async function pushToCloud(){ let ep=cloudEndpoint(); if(!ep) return; try{ await fetch(ep,{method:'PUT',body:JSON.stringify(DB)}); }catch(e){} }
 async function pullFromCloud(){ let ep=cloudEndpoint(); if(!ep) return; try{ let r=await fetch(ep); let data=await r.json(); if(data && data.biz && data._updated && data._updated > (DB._updated||0)){ DB=data; fixDB(); localStorage.setItem('udbms_v11',JSON.stringify(DB)); renderAll(); } }catch(e){} }
+setInterval(async ()=>{ if(CLOUD_URL){ await pullFromCloud(); } }, 10000);
 function save(){ DB._updated = Date.now(); localStorage.setItem('udbms_v11',JSON.stringify(DB)); if(CLOUD_URL){ pushToCloud(); } }
 function $(id){return document.getElementById(id)}
 function visibleBiz(){if(CUR.role==='Developer') return DB.biz; if(CUR.bizId) return DB.biz.filter(b=>b.id==CUR.bizId); return [];}
