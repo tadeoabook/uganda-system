@@ -86,7 +86,8 @@ let CUR={role:'Developer',name:'Mr. Tadeo',bizId:null,phone:''};
 let CLOUD_URL = localStorage.getItem('udbms_cloud')||'https://udbms-tadeo-default-rtdb.firebaseio.com';
 function cloudEndpoint(){ if(!CLOUD_URL) return null; let u=CLOUD_URL.trim().replace(/\/$/,''); if(!u.startsWith('http')) return null; return u + '/udbms.json'; }
 async function pushToCloud(){ let ep=cloudEndpoint(); if(!ep) return; try{ await fetch(ep,{method:'PUT',body:JSON.stringify(DB)}); }catch(e){} }
-async function pullFromCloud(){ let ep=cloudEndpoint(); if(!ep) return; try{ let r=await fetch(ep); let data=await r.json(); if(data && data.biz && data._updated && data._updated > (DB._updated||0)){ DB=data; localStorage.setItem('udbms_v11',JSON.stringify(DB)); renderAll(); } }catch(e){} }
+async function pullFromCloud(){ let ep=cloudEndpoint(); if(!ep) return; try{ let r=await fetch(ep); let data=await r.json(); if(!data || !data.biz) return; if(data.biz.length===0 && DB.biz.length>0) return; // NEVER overwrite real businesses with empty cloud
+if(data._updated && data._updated > (DB._updated||0)){ DB=data; localStorage.setItem('udbms_v11',JSON.stringify(DB)); renderAll(); } }catch(e){} }
 setInterval(async ()=>{ if(CLOUD_URL){ await pullFromCloud(); } }, 10000);
 function save(){ DB._updated = Date.now(); localStorage.setItem('udbms_v11',JSON.stringify(DB)); if(CLOUD_URL){ pushToCloud(); } }
 function $(id){return document.getElementById(id)}
