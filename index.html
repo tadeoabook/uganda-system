@@ -19,18 +19,40 @@ input:focus{border-color:#0a6b2e;background:#fff}
 .nav div.on{color:#0a6b2e}
 .stat{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);padding:14px;border-radius:14px;text-align:center}
 .hidden{display:none}
+/* OLD BEAUTIFUL LOGIN */
+.loginWrap{background:linear-gradient(180deg,#004d1a,#0a6b2e,#8bc34a,#cddc39);min-height:100vh;padding:14px 12px 20px;text-align:center;color:#fff}
+.loginBox{border:4px solid #ffeb3b;border-radius:22px;padding:16px 10px;background:#0a6b2e33}
+.loginBox h1{color:#ffeb3b;font-size:42px;margin:4px 0;letter-spacing:2px;text-shadow:2px 2px 0 #0005}
+.welcomeBig{font-size:32px;font-weight:900;line-height:1.1;margin:14px 0 4px;text-shadow:2px 2px 0 #0005}
+.yellowBtn{background:#ffeb3b !important;color:#004d1a !important;font-size:18px !important;box-shadow:0 4px 0 #c9a900 !important}
+.loginInput{background:#fff !important;border:3px solid #ffeb3b !important}
+.callBox{background:#ffeb3b;color:#000;font-weight:800;padding:2px 10px;border-radius:10px}
 </style></head><body>
-<div class="top"><span>UDBMS • <span id="who">Guest</span></span><span id="syncTxt" style="font-size:11px">● Syncing...</span></div>
 
-<div id="loginPage" class="card">
-<h2 style="margin:0">Welcome 👋</h2><p class="small">Login to your business</p>
-<input id="lPhone" placeholder="Phone e.g 0700000000" inputmode="numeric">
-<input id="lPass" type="password" placeholder="Password">
-<button onclick="doLogin()">Login</button>
-<p class="small">Developer: 0700000000 / TADEO-2026<br>Owner: Business Phone / TADEO-2026<br>Worker: Worker Phone / Worker Password</p>
+<div id="loginPage" class="loginWrap">
+<div style="text-align:right;font-size:11px">● <span id="syncTxt">Syncing...</span></div>
+<div class="loginBox">
+<div style="font-size:42px">🏪 👑 🇺🇬</div>
+<h1>UDBMS</h1>
+<div style="font-size:13px;font-weight:700">Your Business Profit Is In Your Hands With UDBMS<br>UGANDA DIGITAL BUSINESS MANAGING SYSTEM</div>
+<div style="font-size:32px">🤲 📈</div>
+</div>
+
+<div class="welcomeBig">✨ TADEO<br>WELCOMES<br>YOU ✨</div>
+<div style="font-size:26px;font-weight:900;line-height:1.1">UGANDA DIGITAL<br>BUSINESS MANAGING<br>SYSTEM</div>
+<p style="font-weight:700;font-size:14px">Your Business Profit Is In Your Hands With UDBMS</p>
+
+<input id="lPhone" class="loginInput" placeholder="Phone e.g 0700000000" inputmode="numeric">
+<input id="lPass" class="loginInput" type="password" placeholder="Password">
+<button class="yellowBtn" onclick="doLogin()">🔒 LOGIN</button>
+<button class="yellowBtn" style="font-size:14px !important" onclick="alert('To install as REAL APP: Tap Chrome ⋮ > Add to Home screen > Install')">📱 REAL APP - No Chrome! Install UDBMS APK!</button>
+
+<p style="font-size:14px">Don't have account? 📞 Call Tadeo: <span class="callBox">0745 245711</span></p>
+<p style="font-size:13px">⭐ Created by Tadeo • Uganda • Trusted ⭐</p>
 </div>
 
 <div id="appPage" class="hidden">
+<div class="top"><span>UDBMS • <span id="who">Guest</span></span><span style="font-size:11px">● Synced</span></div>
 <div id="pgDash">
 <div class="card"><b>Dashboard ✨</b><div class="row" style="margin-top:10px">
 <div class="stat"><div id="stBiz" style="font-size:20px;font-weight:800">0</div><div class="small">Businesses</div></div>
@@ -46,8 +68,8 @@ input:focus{border-color:#0a6b2e;background:#fff}
 <div id="pgBiz" class="hidden">
 <div class="card"><b>Business List 🏪</b><div id="bizList"></div></div>
 <div id="devArea" class="card hidden"><b>Create Business</b>
-<input id="bName" placeholder="Business Name e.g MUTEGEKI MICHAEL">
-<input id="bPhone" placeholder="Owner Phone e.g 0700000000">
+<input id="bName" placeholder="Business Name">
+<input id="bPhone" placeholder="Owner Phone">
 <input id="bType" placeholder="Type e.g Drug Shop">
 <button onclick="createBiz()">Create Business</button></div>
 </div>
@@ -97,16 +119,15 @@ let currentUser=null, firstPullDone=false, curBizId=null;
 function saveLocal(){localStorage.setItem('udbms',JSON.stringify(DB));}
 function saveToCloud(){
   if(!firstPullDone) return;
-  document.getElementById('syncTxt').innerText='● Syncing...';
-  fetch(FIREBASE_URL,{method:'PUT',body:JSON.stringify(DB)}).then(()=>{document.getElementById('syncTxt').innerText='● Synced';}).catch(()=>{document.getElementById('syncTxt').innerText='● Offline';});
+  fetch(FIREBASE_URL,{method:'PUT',body:JSON.stringify(DB)}).then(()=>{document.getElementById('syncTxt').innerText='Synced';}).catch(()=>{document.getElementById('syncTxt').innerText='Offline';});
 }
 function saveAll(){saveLocal();saveToCloud();}
 async function load(){
   try{
     let r=await fetch(FIREBASE_URL); let cloud=await r.json();
-    if(cloud && cloud.biz && cloud.biz.length>0){DB=cloud; saveLocal(); document.getElementById('syncTxt').innerText='● Synced - '+DB.biz.length+' businesses';}
-    else{let s=localStorage.getItem('udbms'); if(s){let l=JSON.parse(s); if(l && l.biz && l.biz.length>0) DB=l;} document.getElementById('syncTxt').innerText='● Synced';}
-  }catch(e){let s=localStorage.getItem('udbms'); if(s) DB=JSON.parse(s); document.getElementById('syncTxt').innerText='● Offline - Using phone';}
+    if(cloud && cloud.biz && cloud.biz.length>0){DB=cloud; saveLocal(); document.getElementById('syncTxt').innerText='Synced - '+DB.biz.length+' businesses';}
+    else{let s=localStorage.getItem('udbms'); if(s){let l=JSON.parse(s); if(l && l.biz && l.biz.length>0) DB=l;} document.getElementById('syncTxt').innerText='Synced';}
+  }catch(e){let s=localStorage.getItem('udbms'); if(s) DB=JSON.parse(s); document.getElementById('syncTxt').innerText='Offline';}
   firstPullDone=true;
   setInterval(async()=>{try{let r=await fetch(FIREBASE_URL); let c=await r.json(); if(c && c.biz && c.biz.length>=DB.biz.length){DB=c; saveLocal(); renderAll();}}catch(e){}},30000);
 }
@@ -133,12 +154,12 @@ function downloadBackup(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'a
 function renderAll(){
   let myBiz=isDev()?DB.biz:DB.biz.filter(b=>b.id===currentUser.bizId);
   document.getElementById('stBiz').innerText=DB.biz.length; let tp=0,ts=0; DB.biz.forEach(b=>{tp+=(b.products||[]).length; ts+=(b.sales||[]).length;}); document.getElementById('stProd').innerText=tp; document.getElementById('stSales').innerText=ts;
-  document.getElementById('dashInfo').innerText=isDev()?('Developer - All businesses. Main Password: '+DB.pass):('Business: '+(curBiz()?curBiz().name:''));
+  document.getElementById('dashInfo').innerText=isDev()?('Developer - All businesses'):('Business: '+(curBiz()?curBiz().name:''));
   document.getElementById('profInfo').innerText='Logged in as: '+(currentUser?currentUser.name:'')+' | Role: '+(currentUser?currentUser.role:'');
-  document.getElementById('bizList').innerHTML=myBiz.length===0?'<p class="small">No business yet</p>':myBiz.map(b=>'<div class="bizItem" onclick="openBiz('+b.id+')"><div style="background:#e8f5e9;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">🏪</div><div style="flex:1"><b>'+b.name+'</b><br><span class="small">'+b.type+' • Active • '+(b.products||[]).length+' products</span>'+(isDev()?'<br><span style="font-size:13px;color:#0a6b2e;font-weight:700">📞 '+b.phone+' • 🔑 '+DB.pass+'</span>':'')+'</div><div>›</div></div>').join('');
+  document.getElementById('bizList').innerHTML=myBiz.length===0?'<p class="small">No business yet</p>':myBiz.map(b=>'<div class="bizItem" onclick="openBiz('+b.id+')"><div style="background:#e8f5e9;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">🏪</div><div style="flex:1"><b>'+b.name+'</b><br><span class="small">'+b.type+' • Active • '+(b.products||[]).length+' products</span></div><div>›</div></div>').join('');
   let b=curBiz(); document.getElementById('prodTitle').innerText='Products - '+(b?b.name:'');
   document.getElementById('prodList').innerHTML=!b?'<p class="small">No business</p>':(b.products||[]).map(p=>'<div class="bizItem"><div style="flex:1"><b>'+p.name+'</b><br><span class="small">Sell: '+p.sell+(isDev()||currentUser.role==='owner'?' • Buy: '+p.buy:'')+' • Qty: '+p.qty+'</span></div><button style="width:auto" onclick="sell('+p.id+')">Sell</button></div>').join('')||'<p class="small">No products yet</p>';
-  document.getElementById('workList').innerHTML=!b?'':(b.workers||[]).map(w=>'<div>• '+w.name+' - 📞 '+w.phone+(isDev()?' • 🔑 '+w.pass:'')+'</div>').join('')||'<p class="small">No workers</p>';
+  document.getElementById('workList').innerHTML=!b?'':(b.workers||[]).map(w=>'<div>• '+w.name+' - 📞 '+w.phone+'</div>').join('')||'<p class="small">No workers</p>';
   document.getElementById('custList').innerHTML=!b?'':(b.customers||[]).map(c=>'<div>• '+c.name+' - '+c.phone+'</div>').join('')||'<p class="small">No customers</p>';
   let allSales=[]; DB.biz.forEach(bb=>(bb.sales||[]).forEach(s=>allSales.push(s.name+' - '+s.price+' - '+s.by))); document.getElementById('recentSales').innerHTML=allSales.slice(-5).reverse().map(s=>'<div>• '+s+'</div>').join('')||'<p class="small">No sales yet</p>';
 }
