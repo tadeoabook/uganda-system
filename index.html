@@ -28,8 +28,8 @@ button{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-
 .commonBox{background:#fffbe6;border:2px solid #ffd500;border-radius:14px;padding:10px;margin:8px 0}.commonItem{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:9px;margin:6px 0}
 .suggestBox{border:2px solid #0a8a3c;border-radius:12px;background:#fff;overflow:hidden;margin:-4px 0 8px}.suggestItem{padding:12px;border-bottom:1px solid #eee;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .trialBadge{background:#fff;color:#0a4d2e;padding:4px 10px;border-radius:20px;font-weight:800;font-size:13px;display:inline-block;margin-top:6px}
-.lockBox{background:#ffebee;border:2px solid #e53935;border-radius:14px;padding:14px;text-align:center}
 </style></head><body>
+<div id="offlineBanner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;text-align:center;padding:9px;font-weight:800;font-size:14px;background:#e53935;color:#fff">⚠️ OFFLINE MODE - Sales saved on this phone. Will sync when internet returns.</div>
 
 <div id="welcomePage" class="welcome">
 <div class="logoBox"><div style="font-size:50px">🏪 👑 🇺🇬</div><h1>UDBMS</h1><p>UGANDA DIGITAL BUSINESS MANAGING SYSTEM</p><div style="font-size:42px">🤲 📈</div></div>
@@ -57,7 +57,7 @@ button{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-
 <label>Login As</label><select id="uRole" onchange="onRoleChange()"><option>Business Owner</option><option>Developer</option><option>Worker</option></select>
 <div id="devSetupBox" class="hidden" style="background:#fffbe6;border:2px solid #ffd500;border-radius:12px;padding:10px"><b>🛡️ Developer First Login</b><p class="small">This is first time. Create your Developer Password.</p><label>New Developer Password</label><input id="devNewPass" type="password" placeholder="Create strong password"><button class="green" onclick="setupDeveloperPass()">💾 SAVE DEVELOPER PASSWORD</button></div>
 <label id="bizLoginLabel" class="hidden">🏪 Choose Your Business (Owner / Worker must choose)</label><select id="loginBiz" class="hidden"></select>
-<p class="small" id="loginHint">Owner: Use WhatsApp + your password. Developer: tadeoabooki@gmail.com + your password. Worker: Use Worker Code.</p>
+<p class="small">Owner: Use WhatsApp + your password. Developer: tadeoabooki@gmail.com + your password. Worker: Use Worker Code.</p>
 <button class="yellow" onclick="doLogin()">🚀 LOGIN</button><div id="loginMsg"></div>
 <p class="small">No account? <a href="#" onclick="goRegister();return false">Create FREE account</a> | Need help? WhatsApp 0745 245711</p></div>
 <button class="yellow" onclick="showWelcome()">← Back to Welcome</button></div>
@@ -100,7 +100,7 @@ button{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-
 <div id="pDev" class="hidden"><div class="card"><h2>🛡️ Developer Panel</h2><p class="small">You see EVERYTHING. Kill Switch = PAUSE any business.</p><p><b>Total Users:</b> <span id="devUsersCount"></span> | <b>Total Businesses:</b> <span id="devBizCount"></span></p><input id="devSearch" placeholder="🔍 Search by name / phone / business..." oninput="renderDev()"><div id="devList"></div><button class="yellow" onclick="show('Dash')">← Back to Dashboard</button></div></div>
 
 <div id="pStock" class="hidden"><div class="card"><h2>📦 Stock Overview</h2><div class="stockGrid" id="stockGrid"></div>
-<h3 id="addTitle">➕ Add Product — Set ONCE!</h3><p class="small" id="addHint">Set price ONCE here. After adding, units are hidden. You just sell.</p>
+<h3 id="addTitle">➕ Add Product — Set ONCE!</h3><p class="small">Set price ONCE here. After adding, units are hidden. You just sell.</p>
 <select id="sBiz" onchange="renderStock();applyTypeUnits()"></select><div id="commonBox"></div>
 <button id="showAddBtn" class="yellow" onclick="openAddForm()">➕ Add New Product — Show Form</button>
 <div id="addProductForm">
@@ -127,11 +127,22 @@ button{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-
 <div class="nav"><button id="nDash" class="on" onclick="show('Dash')">🏠<br>Dashboard</button><button id="nBiz" onclick="show('Biz')">🏪<br>Businesses</button><button id="nStock" onclick="show('Stock')">📦<br>Stock</button><button id="nProfile" onclick="show('Profile')">👤<br>Profile</button></div></div>
 
 <script>
+// ===== OFFLINE MODE =====
+let IS_ONLINE = navigator.onLine;
+function updateOfflineBanner(){
+  let b=$('offlineBanner'); if(!b) return;
+  if(!IS_ONLINE){ b.style.display='block'; b.style.background='#e53935'; b.innerText='⚠️ OFFLINE MODE - Sales saved on this phone. Will sync when internet returns.'; }
+  else { b.style.display='block'; b.style.background='#0a8a3c'; b.innerText='✅ ONLINE - Synced'; setTimeout(()=>{ b.style.display='none'; },3000); }
+}
+window.addEventListener('online', ()=>{ IS_ONLINE=true; updateOfflineBanner(); syncWhenOnline(); });
+window.addEventListener('offline', ()=>{ IS_ONLINE=false; updateOfflineBanner(); });
+function syncWhenOnline(){ if(IS_ONLINE) pushToCloud(); }
+
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='block';});
 function doInstall(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;$('installBtn').style.display='none';});}else{alert('Tap Chrome ⋮ > Install App / Add to Home Screen');}}
 document.getElementById('installBtn').addEventListener('click',doInstall);
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+if('serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').then(()=>console.log('SW OK Offline')).catch(()=>{}); }); }
 function $(id){return document.getElementById(id)}
 const DEV_EMAIL='tadeoabooki@gmail.com';
 const TRIAL_DAYS=30;
@@ -144,10 +155,10 @@ fixDB();
 let CUR={role:'Developer',name:'Mr. Tadeo',bizId:null,userId:null};
 let CLOUD_URL='https://udbms-3c853-default-rtdb.firebaseio.com';
 function cloudEndpoint(){if(!CLOUD_URL)return null;let u=CLOUD_URL.trim();if(u.endsWith('/'))u=u.slice(0,-1);return u+'/udbms_TADEO2026_SECRET.json';}
-async function pushToCloud(){let ep=cloudEndpoint();if(!ep)return;try{await fetch(ep,{method:'PUT',body:JSON.stringify(DB)});}catch(e){}}
-async function pullFromCloud(){let ep=cloudEndpoint();if(!ep)return;try{let r=await fetch(ep);let data=await r.json();if(data&&data.biz&&data._updated&&(data._updated>(DB._updated||0))){DB=data;fixDB();localStorage.setItem('udbms_v11',JSON.stringify(DB));renderAll();}}catch(e){}}
-setInterval(()=>{if(CLOUD_URL)pullFromCloud();},10000);
-function save(){DB._updated=Date.now();localStorage.setItem('udbms_v11',JSON.stringify(DB));if(CLOUD_URL)pushToCloud();}
+async function pushToCloud(){ if(!IS_ONLINE) return; let ep=cloudEndpoint();if(!ep)return;try{await fetch(ep,{method:'PUT',body:JSON.stringify(DB)});}catch(e){}}
+async function pullFromCloud(){ if(!IS_ONLINE) return; let ep=cloudEndpoint();if(!ep)return;try{let r=await fetch(ep);let data=await r.json();if(data&&data.biz&&data._updated&&(data._updated>(DB._updated||0))){DB=data;fixDB();localStorage.setItem('udbms_v11',JSON.stringify(DB));renderAll();}}catch(e){}}
+setInterval(()=>{if(IS_ONLINE && CLOUD_URL)pullFromCloud();},15000);
+function save(){DB._updated=Date.now();localStorage.setItem('udbms_v11',JSON.stringify(DB)); if(IS_ONLINE && CLOUD_URL) pushToCloud();}
 function daysLeft(b){let ms=b.trialEnd-Date.now();return Math.ceil(ms/(24*60*60*1000));}
 function isLocked(b){if(!b)return false;if(b.status==='PAUSED')return true;if(daysLeft(b)<=0)return true;return false;}
 function visibleBiz(){if(CUR.role==='Developer')return DB.biz;if(CUR.role==='Business Owner'&&CUR.userId)return DB.biz.filter(b=>b.ownerId==CUR.userId);if(CUR.bizId)return DB.biz.filter(b=>b.id==CUR.bizId);return[];}
@@ -187,7 +198,7 @@ function doLogin(){
 function renderDev(){let q=($('devSearch').value||'').toLowerCase();$('devUsersCount').innerText=DB.users.length;$('devBizCount').innerText=DB.biz.length;let html=DB.biz.filter(b=>!q||b.name.toLowerCase().includes(q)||(b.phone||'').includes(q)||(b.owner||'').toLowerCase().includes(q)).map(b=>{let dl=daysLeft(b);let st=isLocked(b)?'🔒 LOCKED':'✅ ACTIVE';let owner=DB.users.find(u=>u.id==b.ownerId);let contact=owner?owner.phone:b.phone;return '<div class="card" style="margin:8px 0"><b>'+b.name+'</b> - '+b.type+'<br>Owner: '+(owner?owner.name:b.owner)+' | WhatsApp: <a href="https://wa.me/256'+contact.replace(/^0/,'')+'">'+contact+'</a><br>Created: '+new Date(b.createdAt).toDateString()+' | Days Left: <b>'+(dl>0?dl+' days':'EXPIRED')+'</b> | Status: <b>'+st+'</b><div style="display:flex;gap:6px"><button class="red" style="flex:1" onclick="killSwitch('+b.id+',\'PAUSED\')">⏸️ PAUSE - KILL</button><button class="green" style="flex:1" onclick="killSwitch('+b.id+',\'ACTIVE\')">✅ ACTIVATE</button><button class="red" style="flex:1" onclick="killSwitch('+b.id+',\'DELETE\')">🗑️ DELETE</button></div></div>';}).join('');$('devList').innerHTML=html||'No businesses yet';}
 function killSwitch(id,action){if(CUR.role!=='Developer')return alert('Only Developer');if(action==='DELETE'){if(!confirm('Delete this business forever?'))return;DB.biz=DB.biz.filter(b=>b.id!=id);save();renderDev();renderAll();return;}let b=DB.biz.find(x=>x.id==id);if(!b)return;if(action==='PAUSED'){b.status='PAUSED';alert('KILL SWITCH ON - '+b.name+' is now LOCKED. They must WhatsApp '+SUPPORT_WHATSAPP+' and Pay to '+PAY_NUMBER);}if(action==='ACTIVE'){b.status='ACTIVE';b.trialEnd=Date.now()+TRIAL_DAYS*24*60*60*1000;alert('ACTIVATED - '+b.name+' now has 30 more days');}save();renderDev();renderAll();}
 function addWorker(){ if(CUR.role==='Worker') return alert('Workers cannot add workers'); let biz=visibleBiz()[0]; if(!biz) return alert('No business'); let n=$('wName').value.trim(), p=$('wPass').value.trim(); if(!n||!p) return alert('Fill worker name + code'); DB.workers.push({name:n,pass:p,bizId:biz.id}); save(); $('wName').value='';$('wPass').value=''; alert('Worker Added for '+biz.name); renderAll(); }
-function showApp(){$('profUser').innerText=CUR.name;$('profRole').innerText=CUR.role;$('roleBadge').innerText=CUR.role;let my=visibleBiz();$('profBiz').innerText=my.length?my[0].name:'All';$('welcomeSub').innerText=my.length===1?my[0].type+' - '+my[0].name:'All Businesses - Uganda';$('devPanelBtn').style.display=(CUR.role==='Developer')?'block':'none';if(CLOUD_URL)pullFromCloud();renderAll();show('Dash');}
+function showApp(){$('profUser').innerText=CUR.name;$('profRole').innerText=CUR.role;$('roleBadge').innerText=CUR.role;let my=visibleBiz();$('profBiz').innerText=my.length?my[0].name:'All';$('welcomeSub').innerText=my.length===1?my[0].type+' - '+my[0].name:'All Businesses - Uganda';$('devPanelBtn').style.display=(CUR.role==='Developer')?'block':'none';if(IS_ONLINE && CLOUD_URL)pullFromCloud();renderAll();show('Dash');}
 function logout(){location.reload();}
 function show(p){['Dash','Biz','Stock','Profile','Order','Detail','Dev'].forEach(x=>{let el=$('p'+x);if(el)el.classList.add('hidden');});let pg=$('p'+p);if(pg)pg.classList.remove('hidden');['Dash','Biz','Stock','Profile'].forEach(x=>{let n=$('n'+x);if(n)n.classList.remove('on');});let nav=$('n'+p);if(nav)nav.classList.add('on');if(p==='Stock')renderStock();if(p==='Dash')renderAll();if(p==='Dev')renderDev(); if(p==='Profile'){ $('workerList').innerHTML=DB.workers.filter(w=>visibleBiz().some(b=>b.id==w.bizId)).map(w=>w.name+' - Code: '+w.pass).join('<br>'); $('workerBox').style.display=(CUR.role==='Worker')?'none':'block'; }}
 function changeLogin(){if(CUR.role==='Developer'){let nu=$('newLoginUser').value.trim(),np=$('newPass').value.trim();if(nu && nu.toLowerCase()!==DEV_EMAIL.toLowerCase())return alert('Developer email is fixed to '+DEV_EMAIL);if(np){DB.devPass=np;DB.pass=np;DB.devPassSet=true;}save();alert('Developer Password Changed!');$('newPass').value='';return;} if(CUR.role==='Business Owner'){let np=$('newPass').value.trim(); if(!np) return alert('Type new password'); let u=DB.users.find(x=>x.id==CUR.userId); if(u){u.pass=np;save();alert('Your Password Changed');return;} let b=DB.biz.find(x=>x.id==CUR.bizId); if(b){b.ownerPass=np;save();alert('Owner Password Changed for '+b.name);} return;} alert('Workers cannot change login');}
@@ -213,5 +224,6 @@ function removeOrder(i){DB.order.splice(i,1);save();renderOrder();}
 function clearOrder(){DB.order=[];save();renderOrder();}
 function calcChange(){let paid=+$('custPaid').value||0,tot=DB.order.reduce((a,o)=>a+o.price*o.qty,0);$('changeBack').innerText=(paid-tot).toLocaleString();}
 function finishOrder(){if(!DB.order.length)return alert('Order empty');let tot=DB.order.reduce((a,o)=>a+o.price*o.qty,0);let paid=+$('custPaid').value||+$('quickPaid').value||0;let ch=paid-tot;let b=DB.biz.find(x=>x.id==DB.order[0].bizId)||DB.biz[0];let r='<div style="text-align:center;font-family:Arial"><b style="font-size:20px">'+(b?b.name:'')+'</b><br>Tel: '+(b?b.phone:'')+'</div><hr>';DB.order.forEach(o=>{r+='<div style="display:flex;justify-content:space-between"><span>'+o.name+'</span><b>'+o.price.toLocaleString()+'</b></div>';});r+='<hr><div style="display:flex;justify-content:space-between"><b>TOTAL</b><b>'+tot.toLocaleString()+'</b></div><div style="display:flex;justify-content:space-between"><span>Paid</span><span>'+paid.toLocaleString()+'</span></div><div style="display:flex;justify-content:space-between"><span>Change</span><span>'+ch.toLocaleString()+'</span></div><p style="text-align:center">Thank You!</p>';let w=window.open('','','width=300,height=500');w.document.write(r);w.document.close();w.print();DB.order.forEach(o=>{DB.sales.push({biz:o.biz,prod:o.name,qty:o.qty,price:o.price*o.qty,profit:o.profit*o.qty,date:new Date().toISOString().slice(0,10)});let bb=DB.biz.find(x=>x.id==o.bizId||x.name===o.biz);if(bb){let pr=(bb.products||[]).find(x=>x.id==o.prodId);if(pr)pr.qty=Math.max(0,pr.qty-(o.pieces||1)*o.qty);}});DB.order=[];save();renderAll();alert('Receipt Printed!');}
+if(!IS_ONLINE) updateOfflineBanner();
 renderAll();
 </script></body></html>
