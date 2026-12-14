@@ -129,15 +129,11 @@ button{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-
 <script>
 // ===== OFFLINE MODE =====
 let IS_ONLINE = navigator.onLine;
-function updateOfflineBanner(){
-  let b=$('offlineBanner'); if(!b) return;
-  if(!IS_ONLINE){ b.style.display='block'; b.style.background='#e53935'; b.innerText='⚠️ OFFLINE MODE - Sales saved on this phone. Will sync when internet returns.'; }
-  else { b.style.display='block'; b.style.background='#0a8a3c'; b.innerText='✅ ONLINE - Synced'; setTimeout(()=>{ b.style.display='none'; },3000); }
-}
+
 window.addEventListener('online', ()=>{ IS_ONLINE=true; updateOfflineBanner(); syncWhenOnline(); });
 window.addEventListener('offline', ()=>{ IS_ONLINE=false; updateOfflineBanner(); });
 function syncWhenOnline(){ if(IS_ONLINE) pushToCloud(); }
-
+function updateOfflineBanner(){}
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='block';});
 function doInstall(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;$('installBtn').style.display='none';});}else{alert('Tap Chrome ⋮ > Install App / Add to Home Screen');}}
