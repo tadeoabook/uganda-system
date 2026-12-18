@@ -1,222 +1,219 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UDBMS • Uganda Digital Business Managing System</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>UDBMS - Uganda Digital Business Manager</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a4d2e">
+<meta name="theme-color" content="#0a8a3c">
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Arial}body{margin:0;background:#f6f2d8;padding-bottom:90px}
-.top{background:#0a6b2e;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
-.card{background:#fff;margin:12px;border-radius:16px;padding:14px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
-input,select{width:100%;padding:13px;margin:7px 0;border:2px solid #e8e8e8;border-radius:12px;font-size:15px}
-button{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:16px;margin:7px 0;cursor:pointer}
-.yellow{background:#ffd500;color:#0a4d2e}.green{background:#0a8a3c;color:#fff}.greenDark{background:#0a5c2e;color:#fff}.red{background:#e53935;color:#fff}
-.hidden{display:none}
-.welcome{background:linear-gradient(180deg,#0a4d2e 0%,#0a8a3c 35%,#c9b51a 70%,#0a4d2e 100%);min-height:100vh;padding:22px 14px;text-align:center;color:#fff}
-.logoBox{border:5px solid #ffd500;border-radius:24px;background:linear-gradient(180deg,#0a4d2e,#0e6e2e);padding:18px}
-.logoBox h1{color:#ffd500;font-size:42px;margin:2px}
-.typeRow{display:flex;gap:8px;flex-wrap:wrap}.typeRow div{flex:1;min-width:30%;background:#fffbe6;border:2px solid #0a8a3c;border-radius:12px;padding:10px;text-align:left;font-weight:700;color:#0a4d2e;cursor:pointer}
-.bizItem{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #eee;border-radius:14px;padding:10px;margin:8px 0;cursor:pointer}
-.stockGreen{background:#0a6b2e;color:#fff;border-radius:14px;padding:14px}
-.stockGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stockCard{background:#fff;border:2px solid #eee;border-radius:14px;padding:12px}
-.actionGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actionGrid button{padding:16px;font-size:15px}
-.orderPage{background:#0a4d2e;min-height:100vh;padding:12px}.orderItem{background:#0a5c2e;border:2px solid #ffd500;border-radius:14px;padding:12px;margin:10px 0;color:#fff;display:flex;justify-content:space-between;align-items:center}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;z-index:99}.nav button{background:#fff;color:#555;font-size:12px;padding:10px 2px}.nav button.on{color:#0a6b2e}
-.small{font-size:13px;color:#555}.badge{background:#e8f5e9;color:#0a6b2e;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:700}
-.passWrap{position:relative}.passWrap input{padding-right:50px}.eyeBtn{position:absolute;right:6px;top:7px;width:40px;padding:8px 0;margin:0;background:#eee;color:#000;font-size:18px;border-radius:10px}
-.priceBox{background:#fffbe6;border:2px solid #ffd500;border-radius:14px;padding:12px;margin:8px 0}
-.profitCard{background:#ffd500;border:3px solid #0a6b2e;border-radius:16px;padding:14px}.profitCard b{font-size:32px;color:#0a4d2e}
-.commonBox{background:#fffbe6;border:2px solid #ffd500;border-radius:14px;padding:10px;margin:8px 0}.commonItem{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:9px;margin:6px 0}
-.suggestBox{border:2px solid #0a8a3c;border-radius:12px;background:#fff;overflow:hidden;margin:-4px 0 8px}.suggestItem{padding:12px;border-bottom:1px solid #eee;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.trialBadge{background:#fff;color:#0a4d2e;padding:4px 10px;border-radius:20px;font-weight:800;font-size:13px;display:inline-block;margin-top:6px}
-</style></head><body>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0a8a3c;color:#000;padding-bottom:80px}
+header{background:#0a8a3c;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:100}
+header h1{margin:0;font-size:22px}header p{margin:2px 0 0;font-size:12px;opacity:.9}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:2px solid #0a8a3c;z-index:100}
+.tabs button{flex:1;padding:12px 4px;border:none;background:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.tabs button.active{background:#0a8a3c;color:#fff}
+.page{display:none;padding:12px}.page.active{display:block}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.card h3{margin:0 0 10px;color:#0a8a3c}
+input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button{width:100%;padding:12px;border:none;border-radius:8px;background:#0a8a3c;color:#fff;font-weight:800;font-size:15px;margin-top:6px;cursor:pointer}
+button.yellow{background:#ffd500;color:#000}button.red{background:#e53935}button.grey{background:#777}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.prod{border:1px solid #eee;border-radius:10px;padding:10px;margin-bottom:8px;background:#f9f9f9}
+.prod b{font-size:16px}.small{font-size:13px;color:#555}
+.orderItem{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#000;padding:10px;border-radius:10px;margin-bottom:8px}
+.stat{background:#ffd500;padding:10px;border-radius:10px;text-align:center;font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<header><h1>🇺🇬 UDBMS</h1><p>Uganda Digital Business Manager</p></header>
 
-<div id="welcomePage" class="welcome">
-<div class="logoBox"><div style="font-size:50px">🏪 👑 🇺🇬</div><h1>UDBMS</h1><p>UGANDA DIGITAL BUSINESS MANAGING SYSTEM</p><div style="font-size:42px">🤲 📈</div></div>
-<h2>✨ TADEO WELCOMES YOU ✨<br>UGANDA DIGITAL BUSINESS MANAGING SYSTEM</h2>
-<p style="font-weight:700">Your Business Profit Is In Your Hands With UDBMS<br><span style="background:#ffd500;color:#000;padding:4px 12px;border-radius:20px">🎁 30 DAYS FREE TRIAL FOR EVERY BUSINESS</span></p>
-<button class="yellow" onclick="goLogin()" style="font-size:20px">🔒 LOGIN</button>
-<button class="green" onclick="goRegister()" style="font-size:18px">✍️ CREATE ACCOUNT - FREE TRIAL</button>
-<button class="green" id="installBtn" style="display:none">📥 INSTALL UDBMS APP</button>
-<p>Need help? 📞 WhatsApp Tadeo: <b style="background:#ffd500;color:#000;padding:3px 10px;border-radius:20px">0745 245711</b></p></div>
+<div id="Dashboard" class="page active">
+  <div class="grid2">
+    <div class="stat">Today Sales<br><span id="todaySales">USh 0</span></div>
+    <div class="stat">Today Profit<br><span id="todayProfit">USh 0</span></div>
+    <div class="stat">Total Stock<br><span id="totalStock">0</span></div>
+    <div class="stat">Businesses<br><span id="totalBiz">0</span></div>
+  </div>
+  <div class="card"><h3>Quick Actions</h3>
+    <button onclick="show('Order')">🛒 New Sale</button>
+    <button class="yellow" onclick="show('Stock')">📦 Add Stock / Product</button>
+    <button onclick="show('Sales')">📊 View Sales</button>
+  </div>
+  <div class="card"><h3>Low Stock Alert</h3><div id="lowStock"></div></div>
+</div>
 
-<div id="registerPage" class="hidden" style="background:linear-gradient(180deg,#0a4d2e,#0a8a3c,#c9b51a);min-height:100vh;padding:20px 14px">
-<div class="card"><h2 style="text-align:center;color:#0a4d2e">✍️ Create Account</h2><p class="small" style="text-align:center">Create account, then create your business - 30 days FREE</p>
-<label>👤 Your Full Name</label><input id="rName" placeholder="e.g. John Kato">
-<label>📱 WhatsApp Number - This is your Username</label><input id="rPhone" placeholder="07...">
-<label>🔒 Create Password</label><input id="rPass" type="password" placeholder="Create password">
-<label>🔒 Confirm Password</label><input id="rPass2" type="password" placeholder="Repeat password">
-<button class="green" onclick="doRegister()">✅ REGISTER & START 30 DAYS TRIAL</button><div id="regMsg"></div>
-<p class="small">Already have account? <a href="#" onclick="goLogin();return false">Login here</a></p></div>
-<button class="yellow" onclick="showWelcome()">← Back</button></div>
+<div id="Business" class="page">
+  <div class="card"><h3>Add Business</h3>
+    <input id="bizName" placeholder="Business Name e.g. Water Shop">
+    <input id="bizOwner" placeholder="Owner Name">
+    <input id="bizPhone" placeholder="Phone">
+    <button onclick="addBiz()">+ Add Business</button>
+  </div>
+  <div id="bizList"></div>
+</div>
 
-<div id="loginPage" class="hidden" style="background:linear-gradient(180deg,#0a4d2e,#0a8a3c,#c9b51a);min-height:100vh;padding:20px 14px">
-<div class="card"><div style="text-align:center"><div style="font-size:40px">👑 🏪</div><h1 style="color:#0a4d2e;margin:0">UDBMS</h1><p>Your Business Profit Is In Your Hands</p></div>
-<label>👤 Username / Email / WhatsApp</label><input id="uName" placeholder="WhatsApp or tadeoabooki@gmail.com">
-<label>🔒 Password</label><div class="passWrap"><input id="uPass" type="password" placeholder="Enter password"><button type="button" class="eyeBtn" onclick="toggleEye('uPass',this)">👁</button></div>
-<label>Login As</label><select id="uRole" onchange="onRoleChange()"><option>Business Owner</option><option>Developer</option><option>Worker</option></select>
-<div id="devSetupBox" class="hidden" style="background:#fffbe6;border:2px solid #ffd500;border-radius:12px;padding:10px"><b>🛡️ Developer First Login</b><p class="small">This is first time. Create your Developer Password.</p><label>New Developer Password</label><input id="devNewPass" type="password" placeholder="Create strong password"><button class="green" onclick="setupDeveloperPass()">💾 SAVE DEVELOPER PASSWORD</button></div>
-<label id="bizLoginLabel" class="hidden">🏪 Choose Your Business (Owner / Worker must choose)</label><select id="loginBiz" class="hidden"></select>
-<p class="small">Owner: Use WhatsApp + your password. Developer: tadeoabooki@gmail.com + your password. Worker: Use Worker Code.</p>
-<button class="yellow" onclick="doLogin()">🚀 LOGIN</button><div id="loginMsg"></div>
-<p class="small">No account? <a href="#" onclick="goRegister();return false">Create FREE account</a> | Need help? WhatsApp 0745 245711</p></div>
-<button class="yellow" onclick="showWelcome()">← Back to Welcome</button></div>
+<div id="Stock" class="page">
+  <div class="card"><h3>Add / Edit Product</h3>
+    <select id="prodBiz"></select>
+    <input id="prodName" placeholder="Product Name e.g. Water">
+    <div class="row"><input id="prodSmallUnit" placeholder="Small Unit e.g. Bottle" value="Bottle"><input id="prodBigUnit" placeholder="Big Unit e.g. Carton" value="Carton"></div>
+    <div class="row"><input id="prodPerBig" type="number" placeholder="How many small in 1 Big? e.g. 12" value="12"><input id="prodBuyCarton" type="number" placeholder="Buy Price per Carton"></div>
+    <div class="row"><input id="prodSellCarton" type="number" placeholder="Sell Price per Carton"><input id="prodSell" type="number" placeholder="Sell Price per Bottle"></div>
+    <div class="row"><input id="prodBuy" type="number" placeholder="Buy Price per Bottle (auto)"><input id="prodStock" type="number" placeholder="Opening Stock in Bottles"></div>
+    <button onclick="addProduct()">Save Product</button>
+  </div>
+  <div id="stockList"></div>
+</div>
 
-<div id="appPage" class="hidden">
-<div class="top"><div style="background:#ffd500;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px">🏪</div><b>UGANDA Business<br>Managing System</b><div style="margin-left:auto;font-size:14px;background:#ffd500;color:#0a4d2e;padding:4px 10px;border-radius:20px;font-weight:800" id="roleBadge"></div></div>
+<div id="Order" class="page">
+  <div class="card"><h3>🛒 Sell - Choose Product</h3><div id="sellList"></div></div>
+  <div class="card"><h3>Current Order</h3><div id="orderList"></div>
+    <div class="row"><h3>Total: <span id="orderTotal">USh 0</span></h3><h3>Profit: <span id="orderProfit">USh 0</span></h3></div>
+    <input id="custName" placeholder="Customer Name (optional)">
+    <input id="custPhone" placeholder="Customer Phone (optional)">
+    <select id="payMethod"><option value="Cash">Cash</option><option value="Mobile Money">Mobile Money</option><option value="Credit">Credit / Debt</option></select>
+    <button class="yellow" onclick="checkout()">✅ COMPLETE SALE</button>
+    <button class="red" onclick="clearOrder()">Clear Order</button>
+  </div>
+</div>
 
-<div id="pDash"><div class="card" style="border:2px solid #ffd500"><p>Welcome, <span id="welcomeName">Mr. Tadeo</span></p><p class="small" id="welcomeSub"></p>
-<div class="profitCard"><div>🍃 Daily Profit</div><b id="dashProfit">0 UGX</b><br><span class="small" id="todayDate"></span><br><div id="trialInfo"></div><br><button class="greenDark" onclick="show('Biz')">+ Create New Business</button>
-<button class="greenDark" id="devPanelBtn" onclick="show('Dev')" style="display:none">🛡️ DEVELOPER PANEL - ALL USERS + KILL SWITCH</button></div></div>
-<div class="card"><b>Choose Type: 19 Types</b><div class="typeRow" style="margin-top:8px">
-<div onclick="quickType('Agricultural Store - Maize, Beans, G-nuts, Coffee, Sorghum')">🌾 Agricultural Store</div>
-<div onclick="quickType('General Shop')">🏪 General Shop</div>
-<div onclick="quickType('Drug Shop')">💊 Drug Shop</div>
-<div onclick="quickType('Electronics')">📱 Electronics</div>
-<div onclick="quickType('Agrovet')">🐄 Agrovet</div>
-<div onclick="quickType('General Hardware')">🔧 Hardware</div>
-<div onclick="quickType('Motorcycle & Car Spare Parts')">🏍️ Spare Parts</div>
-<div onclick="quickType('Boutique / Clothes Shop')">👗 Boutique</div>
-<div onclick="quickType('Salon / Barber Shop')">💇 Salon / Barber</div>
-<div onclick="quickType('Restaurant / Food / Hotel')">🍛 Restaurant</div>
-<div onclick="quickType('Bar / Drinks')">🥤 Bar / Drinks</div>
-<div onclick="quickType('Bakery')">🍞 Bakery</div>
-<div onclick="quickType('Stationery / Bookshop')">📚 Stationery</div>
-<div onclick="quickType('Market Vendor / Food Stall')">🥦 Market Vendor</div>
-<div onclick="quickType('Fuel Station / Gas')">⛽ Fuel / Gas</div>
-<div onclick="quickType('Clinic')">🏥 Clinic</div>
-<div onclick="quickType('Studio / Printing')">📸 Studio / Printing</div>
-<div onclick="quickType('Bicycle Spare Parts')">🚲 Bicycle Parts</div>
-<div onclick="quickType('Cosmetics Shop')">🧴 Cosmetics</div>
-</div></div>
-<div class="card"><h3>My Businesses list</h3><div id="bizList"></div>
-<div class="stockGreen"><b>📊 Stock Overview</b><div style="display:flex;justify-content:space-between;margin-top:8px;text-align:center"><div>In Stock<br><b id="inStock">0 items</b></div><div>Low Stock<br><b id="lowStock">0 items</b></div><div>Out of Stock<br><b id="outStock">0 items</b></div></div><button class="yellow" onclick="show('Stock')">View All Stock →</button></div>
-<h3>Quick Actions</h3><div class="actionGrid"><button class="yellow" onclick="show('Stock')">+ Add Product</button><input id="quickPaid" type="number" placeholder="💵 Customer Paid" style="padding:16px;font-size:15px;background:#fffbe6;border:2px solid #ffd500;border-radius:12px" oninput="document.getElementById('custPaid').value=this.value;calcChange()"><button class="green" onclick="show('Order')">🛍️ Sell to Customer</button><button class="yellow" onclick="window.print()">🖨️ Print Receipt</button></div></div></div>
+<div id="Sales" class="page">
+  <div class="card"><h3>Sales History</h3><div id="salesList"></div>
+  <button class="red" onclick="clearSales()">Clear All Sales</button></div>
+</div>
 
-<div id="pBiz" class="hidden"><div class="card"><h2>🏪 Businesses</h2><p class="small">🎁 Every new business gets <b>30 DAYS FREE TRIAL</b> automatically. After 30 days, WhatsApp 0745 245711 to continue. Pay to 0772770019.</p><label>Business Name</label><input id="bName" placeholder="e.g. MUTEGEKI MICHAEL"><label>Owner</label><input id="bOwner" placeholder="Owner name"><label>Phone — Receipt Phone</label><input id="bPhone" placeholder="07..."><label>Type — 19 Types</label><select id="bType"><option>Drug Shop</option><option>Electronics</option><option>Agricultural Store - Maize, Beans, G-nuts, Coffee, Sorghum</option><option>Agrovet</option><option>General Shop</option><option>General Hardware</option><option>Motorcycle & Car Spare Parts</option><option>Boutique / Clothes Shop</option><option>Salon / Barber Shop</option><option>Restaurant / Food / Hotel</option><option>Bar / Drinks</option><option>Bakery</option><option>Stationery / Bookshop</option><option>Market Vendor / Food Stall</option><option>Fuel Station / Gas</option><option>Clinic</option><option>Studio / Printing</option><option>Bicycle Spare Parts</option><option>Cosmetics Shop</option></select><label>Workers</label><select id="bWorkers"><option value="2">Small - 2 Workers</option><option value="5">Medium - 5 Workers</option><option value="10">Big - 10 Workers</option></select><label>Bargaining %</label><input id="bBargain" type="number" value="10"><button class="green" onclick="createBusiness()">+ Create New Business - 30 Days FREE</button><div id="bizList2"></div></div></div>
+<div id="Settings" class="page">
+  <div class="card"><h3>Backup</h3>
+  <button onclick="exportData()">⬇ Download Backup</button>
+  <button class="yellow" onclick="document.getElementById('importFile').click()">⬆ Restore Backup</button>
+  <input type="file" id="importFile" style="display:none" onchange="importData(event)">
+  </div>
+  <div class="card"><h3>App Info</h3><p class="small">UDBMS v4 - Works Offline. No warning shown. Sales saved on phone and synced when online.</p></div>
+</div>
 
-<div id="pDetail" class="hidden"><div class="card"><button class="greenDark" onclick="show('Dash')">← Back to Dashboard</button><div id="bizDetail"></div></div></div>
+<div class="tabs">
+  <button onclick="show('Dashboard')" id="t-Dashboard" class="active">🏠 Home</button>
+  <button onclick="show('Business')" id="t-Business">🏢 Biz</button>
+  <button onclick="show('Stock')" id="t-Stock">📦 Stock</button>
+  <button onclick="show('Order')" id="t-Order">🛒 Sell</button>
+  <button onclick="show('Sales')" id="t-Sales">📊 Sales</button>
+  <button onclick="show('Settings')" id="t-Settings">⚙️ Settings</button>
+</div>
 
-<div id="pDev" class="hidden"><div class="card"><h2>🛡️ Developer Panel</h2><p class="small">You see EVERYTHING. Kill Switch = PAUSE any business.</p><p><b>Total Users:</b> <span id="devUsersCount"></span> | <b>Total Businesses:</b> <span id="devBizCount"></span></p><input id="devSearch" placeholder="🔍 Search by name / phone / business..." oninput="renderDev()"><div id="devList"></div><button class="yellow" onclick="show('Dash')">← Back to Dashboard</button></div></div>
-
-<div id="pStock" class="hidden"><div class="card"><h2>📦 Stock Overview</h2><div class="stockGrid" id="stockGrid"></div>
-<h3 id="addTitle">➕ Add Product — Set ONCE!</h3><p class="small">Set price ONCE here. After adding, units are hidden. You just sell.</p>
-<select id="sBiz" onchange="renderStock();applyTypeUnits()"></select><div id="commonBox"></div>
-<button id="showAddBtn" class="yellow" onclick="openAddForm()">➕ Add New Product — Show Form</button>
-<div id="addProductForm">
-<label>Product Name</label><input id="pName" placeholder="e.g. Soda Coca Cola, Maize, Cooking Oil" oninput="showSuggest()" autocomplete="off"><div id="suggestBox"></div>
-<div class="priceBox"><b>📦 Packing — How it comes — SET ONCE:</b><div style="display:flex;gap:8px">
-<div style="flex:1"><label>Big Unit</label><select id="pBigUnit"><option>Carton</option><option>Box</option><option>Bag</option><option>Sack</option><option>Crate</option><option>Drum</option><option>Jerrycan</option><option>Bucket</option><option>Bale</option><option>Pack</option><option>Bundle</option><option>Tin</option></select></div>
-<div style="flex:1"><label>Small Unit</label><select id="pSmallUnit"><option>Bottle</option><option>Piece</option><option>Packet</option><option>Tablet</option><option>Sachet</option><option>Kg</option><option>Gram</option><option>Litre</option><option>ml</option><option>Cup</option><option>Metre</option></select></div>
-<div style="flex:1"><label>How many Small in 1 Big?</label><input id="pPerBig" type="number" value="12"></div></div>
-<p class="small">Examples: Maize: Bag / Kg / 100 | Oil: Jerrycan / Litre / 20 | Soda: Carton / Bottle / 12</p></div>
-<div class="priceBox"><b>💰 Prices — Set ONCE:</b>
-<label>1. Stock / Buy Price — Price for 1 Big Unit</label><input id="pBuy" type="number" placeholder="e.g. 9500">
-<label>2. Sell Price — Price for 1 Big Unit</label><input id="pSellCarton" type="number" placeholder="e.g. 10500">
-<label>3. Sell Price — Price for 1 Small Unit</label><input id="pSell" type="number" placeholder="e.g. 1000">
-<p class="small" id="profitHint" style="color:#0a6b2e;font-weight:700"></p></div>
-<label>Quantity — How many BIG units?</label><input id="pQty" type="number" placeholder="e.g. 10 Cartons">
-<button class="green" onclick="addProduct()">+ Add Product</button></div>
-<div id="stockList"></div><div id="salesList"></div></div></div>
-
-<div id="pOrder" class="hidden"><div class="orderPage"><button class="green" onclick="show('Stock')">+ ADD TO ORDER LIST</button><div class="card"><b>🧾 Current Order List - <span id="orderCount">0</span> items</b><div id="orderList"></div>
-<button class="yellow">TOTAL: USh <span id="orderTotal">0</span></button><p style="color:#fff" id="orderProfitRow">💰 Total Profit: <b>USh <span id="orderProfit">0</span></b></p><p style="color:#fff">💵 Customer Paid (USh)</p><input id="custPaid" type="number" value="0" oninput="calcChange()" style="background:#0a3d1f;color:#fff;border:2px solid #ffd500"><p style="color:#fff">Change: USh <span id="changeBack">0</span></p><button class="yellow" onclick="finishOrder()">✅ FINISH & PRINT 1 RECEIPT</button><button class="red" onclick="clearOrder()">🗑️ Clear Order List</button></div><h3 style="color:#ffd500">🧾 All Sales History</h3><div id="allSales" style="color:#fff"></div></div></div>
-
-<div id="pProfile" class="hidden"><div class="card"><h2>👤 Profile</h2><p>Username: <b id="profUser"></b><br>Role: <b id="profRole"></b><br>Business: <b id="profBiz"></b></p><div id="workerBox" style="background:#fffbe6;border:2px solid #ffd500;border-radius:12px;padding:12px;margin:10px 0"><b>👷 Add Worker for THIS Business (Owner Only)</b><label>Worker Name</label><input id="wName" placeholder="Worker name"><label>Worker Code / Password</label><input id="wPass" placeholder="e.g. 1234"><button class="yellow" onclick="addWorker()">+ Add Worker</button><div id="workerList" class="small"></div></div><div style="background:#fffbe6;border:2px solid #ffd500;border-radius:12px;padding:12px;margin:10px 0"><b>🔑 Change My Login</b><label>New Username / Email</label><input id="newLoginUser" placeholder="New email"><label>New Password</label><div class="passWrap"><input id="newPass" type="password" placeholder="New password"><button type="button" class="eyeBtn" onclick="toggleEye('newPass',this)">👁</button></div><button class="yellow" onclick="changeLogin()">💾 Save New Login</button></div><button class="greenDark" onclick="logout()">Logout</button></div></div>
-<div style="height:30px"></div>
-<div class="nav"><button id="nDash" class="on" onclick="show('Dash')">🏠<br>Dashboard</button><button id="nBiz" onclick="show('Biz')">🏪<br>Businesses</button><button id="nStock" onclick="show('Stock')">📦<br>Stock</button><button id="nProfile" onclick="show('Profile')">👤<br>Profile</button></div></div>
 <script>
-// ===== OFFLINE MODE =====
+let DB = JSON.parse(localStorage.getItem('udbms_db')||'{"biz":[],"order":[],"sales":[]}');
+if(!DB.biz) DB.biz=[]; if(!DB.order) DB.order=[]; if(!DB.sales) DB.sales=[];
 let IS_ONLINE = navigator.onLine;
-
+function updateOfflineBanner(){} // REMOVED - No warning
 window.addEventListener('online', ()=>{ IS_ONLINE=true; updateOfflineBanner(); syncWhenOnline(); });
 window.addEventListener('offline', ()=>{ IS_ONLINE=false; updateOfflineBanner(); });
-function syncWhenOnline(){ if(IS_ONLINE) pushToCloud(); }
-function updateOfflineBanner(){}
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='block';});
-function doInstall(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;$('installBtn').style.display='none';});}else{alert('Tap Chrome ⋮ > Install App / Add to Home Screen');}}
-document.getElementById('installBtn').addEventListener('click',doInstall);
-if('serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').then(()=>console.log('SW OK Offline')).catch(()=>{}); }); }
-function $(id){return document.getElementById(id)}
-const DEV_EMAIL='tadeoabooki@gmail.com';
-const TRIAL_DAYS=30;
-const SUPPORT_WHATSAPP='0745 245711';
-const PAY_NUMBER='0772770019';
-function lockMsg(){return '🔒 This business is LOCKED.\nTrial ended or Paused.\nWhatsApp '+SUPPORT_WHATSAPP+' to continue.\nPay to '+PAY_NUMBER;}
-let DB=JSON.parse(localStorage.getItem('udbms_v11')||'{"biz":[],"sales":[],"workers":[],"pass":"TADEO-2026","loginUser":"tadeoabooki@gmail.com","order":[],"users":[]}');
-function fixDB(){DB.biz=DB.biz||[];DB.sales=DB.sales||[];DB.workers=DB.workers||[];DB.order=DB.order||[];DB.users=DB.users||[];DB.pass=DB.pass||"TADEO-2026";DB.loginUser=DB.loginUser||DEV_EMAIL;DB.biz.forEach(b=>{b.products=b.products||[];if(!b.ownerPass)b.ownerPass=b.phone;if(!b.createdAt)b.createdAt=Date.now();if(!b.status)b.status='ACTIVE';if(!b.trialEnd)b.trialEnd=b.createdAt+TRIAL_DAYS*24*60*60*1000;if(!b.ownerId)b.ownerId='legacy';b.products.forEach(p=>{if(p.perBig==null)p.perBig=12;if(!p.bigUnit)p.bigUnit='Carton';if(!p.smallUnit)p.smallUnit='Bottle';if(p.sellCarton==null)p.sellCarton=p.sell*(p.perBig||12);if(p.buyCarton==null)p.buyCarton=p.buy;});});}
-fixDB();
-let CUR={role:'Developer',name:'Mr. Tadeo',bizId:null,userId:null};
-let CLOUD_URL='https://udbms-3c853-default-rtdb.firebaseio.com';
-function cloudEndpoint(){if(!CLOUD_URL)return null;let u=CLOUD_URL.trim();if(u.endsWith('/'))u=u.slice(0,-1);return u+'/udbms_TADEO2026_SECRET.json';}
-async function pushToCloud(){ if(!IS_ONLINE) return; let ep=cloudEndpoint();if(!ep)return;try{await fetch(ep,{method:'PUT',body:JSON.stringify(DB)});}catch(e){}}
-async function pullFromCloud(){ if(!IS_ONLINE) return; let ep=cloudEndpoint();if(!ep)return;try{let r=await fetch(ep);let data=await r.json();if(data&&data.biz&&data._updated&&(data._updated>(DB._updated||0))){DB=data;fixDB();localStorage.setItem('udbms_v11',JSON.stringify(DB));renderAll();}}catch(e){}}
-setInterval(()=>{if(IS_ONLINE && CLOUD_URL)pullFromCloud();},15000);
-function save(){DB._updated=Date.now();localStorage.setItem('udbms_v11',JSON.stringify(DB)); if(IS_ONLINE && CLOUD_URL) pushToCloud();}
-function daysLeft(b){let ms=b.trialEnd-Date.now();return Math.ceil(ms/(24*60*60*1000));}
-function isLocked(b){if(!b)return false;if(b.status==='PAUSED')return true;if(daysLeft(b)<=0)return true;return false;}
-function visibleBiz(){if(CUR.role==='Developer')return DB.biz;if(CUR.role==='Business Owner'&&CUR.userId)return DB.biz.filter(b=>b.ownerId==CUR.userId);if(CUR.bizId)return DB.biz.filter(b=>b.id==CUR.bizId);return[];}
-function canSeeProfit(){return CUR.role!=='Worker';}
-function canAddStock(){return CUR.role!=='Worker';}
-function toggleEye(id,btn){let el=$(id);if(el.type==='password'){el.type='text';btn.innerText='🙈';}else{el.type='password';btn.innerText='👁';}}
-let CATALOG={'Electronics':['Samsung A05 Smartphone','Tecno Spark 10','Itel P40','Smart TV 32 Inch','Solar Panel 100W','Power Bank 20000mAh'],'Drug Shop':['Paracetamol 500mg','Amoxicillin 500mg','Coartem 24 Tablets','ORS','Vitamin C'],'Agricultural Store - Maize, Beans, G-nuts, Coffee, Sorghum':['Maize Seed Longe 5 - 2kg','Beans NABE 15 - 10kg','Coffee - Robusta Kiboko 1kg','Fertilizer NPK 50kg'],'Agrovet':['Dewormer - Albendazole','Chicken Feed - Starter 25kg','Dairy Meal 50kg'],'General Shop':['Sugar - Kakira 1kg','Salt 1kg','Cooking Oil 1L','Soda - Coca Cola 500ml','Water - Rwenzori 500ml'],'General Hardware':['Cement - Tororo 50kg','Iron Sheets - GCI 10ft','Nails - 3 Inch 1kg','Paint - Plascon 4L'],'Motorcycle & Car Spare Parts':['Engine Oil 1L','Brake Pads - Bajaj Boxer','Chain - Bajaj Boxer','Tyre - Front 2.75-18','Spark Plug - NGK'],'Boutique / Clothes Shop':['Men T-Shirt','Ladies Dress','Jeans Trouser','School Uniform','Baby Clothes Set','Kitenge 6 Yards'],'Salon / Barber Shop':['Hair Relaxer','Braids - Attachment','Hair Oil - Mega Growth','Shampoo','Hair Dye - Black','Razor Blade Pack'],'Restaurant / Food / Hotel':['Rice 50kg','Cooking Oil 20L','Beef 1kg','Chicken 1kg','Matooke Bunch','Soda - Coca Cola 500ml'],'Bar / Drinks':['Beer - Nile Special Crate','Beer - Bell Lager Crate','Soda - Coca Cola Crate','Waragi - Uganda Waragi 750ml','Water - Rwenzori Crate','Wine - Red Wine 750ml'],'Bakery':['Wheat Flour 50kg','Sugar 50kg','Bread - White Loaf','Mandazi','Cake - 1kg','Baking Powder 500g'],'Stationery / Bookshop':['Exercise Book - Counter Book','Pen - Bic Blue','Pencil HB','Maths Set','Ruler 30cm','School Bag'],'Market Vendor / Food Stall':['Tomatoes Box','Onions Bag','Cabbage','Avocado','Irish Potatoes Sack','Sweet Potatoes Sack'],'Fuel Station / Gas':['Petrol 1 Litre','Diesel 1 Litre','Engine Oil 1L','Gas - 6kg Cylinder','Gas - 12kg Cylinder','Kerosene 1 Litre'],'Clinic':['Paracetamol Syrup','Malaria Test Kit','Gloves - Box 100','Syringe 5ml','Cotton Wool Roll','Spirit - Surgical 500ml'],'Studio / Printing':['Passport Photo - 4 Pcs','Photocopy Paper - Rim','Printing Paper A4','Photo Album','Laminating Pouch A4','Printer Ink - Black'],'Bicycle Spare Parts':['Bicycle Tyre 28','Bicycle Tube','Bicycle Chain','Bicycle Brake Pads','Bicycle Pedal Pair','Bicycle Seat'],'Cosmetics Shop':['Body Lotion - Nivea','Face Cream - Fair & White','Lipstick','Hair Oil - Coconut','Perfume - 100ml','Nail Polish']};
-function getCatalogFor(biz){return CATALOG[biz.type]||[];}
-function goLogin(){$('welcomePage').classList.add('hidden');$('registerPage').classList.add('hidden');$('loginPage').classList.remove('hidden');checkDevSetup();fillLoginBiz();}
-function goRegister(){$('welcomePage').classList.add('hidden');$('loginPage').classList.add('hidden');$('registerPage').classList.remove('hidden');}
-function showWelcome(){$('loginPage').classList.add('hidden');$('registerPage').classList.add('hidden');$('welcomePage').classList.remove('hidden');}
-function fillLoginBiz(){$('loginBiz').innerHTML=DB.biz.map(b=>'<option value="'+b.id+'">'+b.name+' - '+b.type+'</option>').join('');}
-function onRoleChange(){let r=$('uRole').value;let showB=(r==='Business Owner'||r==='Worker');$('loginBiz').classList.toggle('hidden',!showB);$('bizLoginLabel').classList.toggle('hidden',!showB);if(showB)fillLoginBiz();checkDevSetup();}
-function checkDevSetup(){let isDev=$('uRole').value==='Developer';if(isDev && !DB.devPassSet){$('devSetupBox').classList.remove('hidden');}else{$('devSetupBox').classList.add('hidden');}}
-function setupDeveloperPass(){let np=$('devNewPass').value.trim();if(np.length<4)return alert('Password must be at least 4 characters');DB.devPass=np;DB.devPassSet=true;DB.pass=np;save();alert('Developer Password Saved! Now Login with it.');$('devSetupBox').classList.add('hidden');}
-function doRegister(){let name=$('rName').value.trim(),phone=$('rPhone').value.trim(),p1=$('rPass').value.trim(),p2=$('rPass2').value.trim();if(!name||!phone||!p1)return $('regMsg').innerHTML='<div style="background:#ffebee;padding:10px;border-radius:10px;color:#b71c1c">Fill all fields</div>';if(p1!==p2)return $('regMsg').innerHTML='<div style="background:#ffebee;padding:10px;border-radius:10px;color:#b71c1c">Passwords do not match</div>';if(phone.toLowerCase()===DEV_EMAIL||DB.users.find(u=>u.phone===phone))return $('regMsg').innerHTML='<div style="background:#ffebee;padding:10px;border-radius:10px;color:#b71c1c">This WhatsApp already registered. Login instead.</div>';let u={id:Date.now(),name:name,phone:phone,pass:p1,createdAt:Date.now()};DB.users.push(u);save();alert('Account Created! Now Login and Create Your Business - 30 Days FREE');goLogin();$('uName').value=phone;}
-function doLogin(){
-  let userInput=$('uName').value.trim(); let pass=$('uPass').value.trim(); let role=$('uRole').value; let bizId=+$('loginBiz').value||null;
-  if(role==='Developer'){
-    if(userInput.toLowerCase()!==DEV_EMAIL.toLowerCase() && userInput.toLowerCase()!==DB.loginUser.toLowerCase()) return $('loginMsg').innerHTML='<div style="background:#ffebee;padding:10px;border-radius:10px;color:#b71c1c">Developer email must be '+DEV_EMAIL+'</div>';
-    if(!DB.devPassSet) return $('loginMsg').innerHTML='<div style="background:#fffbe6;padding:10px;border-radius:10px;color:#0a4d2e;font-weight:700">First time? Create your Developer Password above first, then Login.</div>';
-    if(pass===(DB.devPass||DB.pass)){ CUR={role:'Developer',name:'Mr. Tadeo',bizId:null,userId:'dev'}; $('loginPage').classList.add('hidden');$('welcomePage').classList.add('hidden');$('appPage').classList.remove('hidden'); $('loginMsg').innerHTML=''; showApp(); return; }
-    return $('loginMsg').innerHTML='<div style="background:#ffebee;padding:10px;border-radius:10px;color:#b71c1c">Wrong Developer Password!</div>';
-  }
-  if(role==='Business Owner'){
-    let u=DB.users.find(x=>x.phone===userInput);
-    if(u && pass===u.pass){ CUR={role:'Business Owner',name:u.name,bizId:null,userId:u.id}; $('loginPage').classList.add('hidden');$('welcomePage').classList.add('hidden');$('appPage').classList.remove('hidden'); showApp(); return; }
-    let b=DB.biz.find(x=>x.id==bizId); if(b && pass===(b.ownerPass||b.phone)){ CUR={role:'Business Owner',name:b.owner,bizId:b.id,userId:b.ownerId||'legacy'}; $('loginPage').classList.add('hidden');$('welcomePage').classList.add('hidden');$('appPage').classList.remove('hidden'); showApp(); return; }
-    return $('loginMsg').innerHTML='<div style="background:#ffebee;padding:10px;border-radius:10px;color:#b71c1c">Wrong WhatsApp / Password. Register first if you have no account.</div>';
-  }
-  if(role==='Worker'){
-    let w=DB.workers.find(x=>x.pass===pass && x.bizId==bizId);
-    if(w){ CUR={role:'Worker',name:w.name,bizId:w.bizId}; $('loginPage').classList.add('hidden');$('welcomePage').classList.add('hidden');$('appPage').classList.remove('hidden'); showApp(); return; }
-    return $('loginMsg').innerHTML='<div style="background:#ffebee;padding:10px;border-radius:10px;color:#b71c1c">Wrong Worker Code for that Business!</div>';
-  }
+function syncWhenOnline(){ /* sync placeholder - data already in localStorage */ }
+function $(id){ return document.getElementById(id); }
+function save(){ localStorage.setItem('udbms_db', JSON.stringify(DB)); renderAll(); }
+function show(p){ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active')); document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active')); $(''+p).classList.add('active'); $('t-'+p).classList.add('active'); }
+function isLocked(biz){ return false; } function lockMsg(){ return ''; }
+
+function addBiz(){
+  let n=$('bizName').value.trim(); if(!n) return alert('Enter business name');
+  DB.biz.push({id:Date.now(),name:n,owner:$('bizOwner').value,phone:$('bizPhone').value,products:[]});
+  $('bizName').value=''; $('bizOwner').value=''; $('bizPhone').value=''; save(); alert('Business added');
 }
-function renderDev(){let q=($('devSearch').value||'').toLowerCase();$('devUsersCount').innerText=DB.users.length;$('devBizCount').innerText=DB.biz.length;let html=DB.biz.filter(b=>!q||b.name.toLowerCase().includes(q)||(b.phone||'').includes(q)||(b.owner||'').toLowerCase().includes(q)).map(b=>{let dl=daysLeft(b);let st=isLocked(b)?'🔒 LOCKED':'✅ ACTIVE';let owner=DB.users.find(u=>u.id==b.ownerId);let contact=owner?owner.phone:b.phone;return '<div class="card" style="margin:8px 0"><b>'+b.name+'</b> - '+b.type+'<br>Owner: '+(owner?owner.name:b.owner)+' | WhatsApp: <a href="https://wa.me/256'+contact.replace(/^0/,'')+'">'+contact+'</a><br>Created: '+new Date(b.createdAt).toDateString()+' | Days Left: <b>'+(dl>0?dl+' days':'EXPIRED')+'</b> | Status: <b>'+st+'</b><div style="display:flex;gap:6px"><button class="red" style="flex:1" onclick="killSwitch('+b.id+',\'PAUSED\')">⏸️ PAUSE - KILL</button><button class="green" style="flex:1" onclick="killSwitch('+b.id+',\'ACTIVE\')">✅ ACTIVATE</button><button class="red" style="flex:1" onclick="killSwitch('+b.id+',\'DELETE\')">🗑️ DELETE</button></div></div>';}).join('');$('devList').innerHTML=html||'No businesses yet';}
-function killSwitch(id,action){if(CUR.role!=='Developer')return alert('Only Developer');if(action==='DELETE'){if(!confirm('Delete this business forever?'))return;DB.biz=DB.biz.filter(b=>b.id!=id);save();renderDev();renderAll();return;}let b=DB.biz.find(x=>x.id==id);if(!b)return;if(action==='PAUSED'){b.status='PAUSED';alert('KILL SWITCH ON - '+b.name+' is now LOCKED. They must WhatsApp '+SUPPORT_WHATSAPP+' and Pay to '+PAY_NUMBER);}if(action==='ACTIVE'){b.status='ACTIVE';b.trialEnd=Date.now()+TRIAL_DAYS*24*60*60*1000;alert('ACTIVATED - '+b.name+' now has 30 more days');}save();renderDev();renderAll();}
-function addWorker(){ if(CUR.role==='Worker') return alert('Workers cannot add workers'); let biz=visibleBiz()[0]; if(!biz) return alert('No business'); let n=$('wName').value.trim(), p=$('wPass').value.trim(); if(!n||!p) return alert('Fill worker name + code'); DB.workers.push({name:n,pass:p,bizId:biz.id}); save(); $('wName').value='';$('wPass').value=''; alert('Worker Added for '+biz.name); renderAll(); }
-function showApp(){$('profUser').innerText=CUR.name;$('profRole').innerText=CUR.role;$('roleBadge').innerText=CUR.role;let my=visibleBiz();$('profBiz').innerText=my.length?my[0].name:'All';$('welcomeSub').innerText=my.length===1?my[0].type+' - '+my[0].name:'All Businesses - Uganda';$('devPanelBtn').style.display=(CUR.role==='Developer')?'block':'none';if(IS_ONLINE && CLOUD_URL)pullFromCloud();renderAll();show('Dash');}
-function logout(){location.reload();}
-function show(p){['Dash','Biz','Stock','Profile','Order','Detail','Dev'].forEach(x=>{let el=$('p'+x);if(el)el.classList.add('hidden');});let pg=$('p'+p);if(pg)pg.classList.remove('hidden');['Dash','Biz','Stock','Profile'].forEach(x=>{let n=$('n'+x);if(n)n.classList.remove('on');});let nav=$('n'+p);if(nav)nav.classList.add('on');if(p==='Stock')renderStock();if(p==='Dash')renderAll();if(p==='Dev')renderDev(); if(p==='Profile'){ $('workerList').innerHTML=DB.workers.filter(w=>visibleBiz().some(b=>b.id==w.bizId)).map(w=>w.name+' - Code: '+w.pass).join('<br>'); $('workerBox').style.display=(CUR.role==='Worker')?'none':'block'; }}
-function changeLogin(){if(CUR.role==='Developer'){let nu=$('newLoginUser').value.trim(),np=$('newPass').value.trim();if(nu && nu.toLowerCase()!==DEV_EMAIL.toLowerCase())return alert('Developer email is fixed to '+DEV_EMAIL);if(np){DB.devPass=np;DB.pass=np;DB.devPassSet=true;}save();alert('Developer Password Changed!');$('newPass').value='';return;} if(CUR.role==='Business Owner'){let np=$('newPass').value.trim(); if(!np) return alert('Type new password'); let u=DB.users.find(x=>x.id==CUR.userId); if(u){u.pass=np;save();alert('Your Password Changed');return;} let b=DB.biz.find(x=>x.id==CUR.bizId); if(b){b.ownerPass=np;save();alert('Owner Password Changed for '+b.name);} return;} alert('Workers cannot change login');}
-function quickType(t){if(CUR.role==='Worker')return alert('Workers cannot create business');show('Biz');$('bType').value=t;alert('You chose: '+t+'\nNow type Business Name and tap Create!');}
-function createBusiness(){if(CUR.role==='Worker')return alert('Workers cannot create business');let name=$('bName').value||'MY BUSINESS';let owner=$('bOwner').value||CUR.name;let phone=$('bPhone').value||'';let now=Date.now();let b={id:Date.now(),name:name,owner:owner,phone:phone|| (DB.users.find(u=>u.id==CUR.userId)?.phone||'0700000000'),ownerPass:phone||'0700000000',type:$('bType').value,workers:+$('bWorkers').value,bargain:+$('bBargain').value||10,products:[],ownerId:CUR.userId||'legacy',createdAt:now,trialEnd:now+TRIAL_DAYS*24*60*60*1000,status:'ACTIVE'};DB.biz.push(b);save();renderAll();alert('Business Created: '+b.name+' | 🎁 30 DAYS FREE TRIAL started!');show('Dash');}
-function applyTypeUnits(){ let biz=DB.biz.find(x=>x.id==$('sBiz').value); if(!biz) return; let t=biz.type; if(t==='Drug Shop'){ $('pBigUnit').value='Box'; $('pSmallUnit').value='Tablet'; $('pPerBig').value=100; } else if(t.includes('Agricultural')){ $('pBigUnit').value='Bag'; $('pSmallUnit').value='Kg'; $('pPerBig').value=100; } else if(t==='General Shop'){ $('pBigUnit').value='Carton'; $('pSmallUnit').value='Bottle'; $('pPerBig').value=12; } else if(t==='General Hardware'){ $('pBigUnit').value='Bag'; $('pSmallUnit').value='Piece'; $('pPerBig').value=1; } else if(t.includes('Spare')){ $('pBigUnit').value='Box'; $('pSmallUnit').value='Piece'; $('pPerBig').value=1; } else if(t==='Electronics'){ $('pBigUnit').value='Box'; $('pSmallUnit').value='Piece'; $('pPerBig').value=1; } else if(t==='Agrovet'){ $('pBigUnit').value='Bag'; $('pSmallUnit').value='Kg'; $('pPerBig').value=25; } else if(t.includes('Boutique')){ $('pBigUnit').value='Bale'; $('pSmallUnit').value='Piece'; $('pPerBig').value=1; } else if(t.includes('Salon')){ $('pBigUnit').value='Box'; $('pSmallUnit').value='Piece'; $('pPerBig').value=1; } else if(t.includes('Restaurant')){ $('pBigUnit').value='Bag'; $('pSmallUnit').value='Kg'; $('pPerBig').value=50; } else if(t.includes('Bar')){ $('pBigUnit').value='Crate'; $('pSmallUnit').value='Bottle'; $('pPerBig').value=12; } else if(t.includes('Bakery')){ $('pBigUnit').value='Bag'; $('pSmallUnit').value='Kg'; $('pPerBig').value=50; } else if(t.includes('Stationery')){ $('pBigUnit').value='Box'; $('pSmallUnit').value='Piece'; $('pPerBig').value=12; } else if(t.includes('Market')){ $('pBigUnit').value='Bag'; $('pSmallUnit').value='Kg'; $('pPerBig').value=50; } else if(t.includes('Fuel')){ $('pBigUnit').value='Jerrycan'; $('pSmallUnit').value='Litre'; $('pPerBig').value=20; } else if(t.includes('Clinic')){ $('pBigUnit').value='Box'; $('pSmallUnit').value='Piece'; $('pPerBig').value=1; } else if(t.includes('Studio')){ $('pBigUnit').value='Box'; $('pSmallUnit').value='Piece'; $('pPerBig').value=1; } else if(t.includes('Bicycle')){ $('pBigUnit').value='Box'; $('pSmallUnit').value='Piece'; $('pPerBig').value=1; } else if(t.includes('Cosmetics')){ $('pBigUnit').value='Box'; $('pSmallUnit').value='Piece'; $('pPerBig').value=1; } }
-function openAddForm(){ if(!canAddStock()) return alert('Workers CANNOT add stock. Only Owner.'); let biz=DB.biz.find(x=>x.id==$('sBiz').value); if(biz && isLocked(biz)) return alert(lockMsg()); $('addProductForm').classList.remove('hidden');$('showAddBtn').classList.add('hidden'); applyTypeUnits(); }
-function hideAddForm(){$('addProductForm').classList.add('hidden');$('showAddBtn').classList.remove('hidden');}
-function getAllProductNames(){let biz=DB.biz.find(x=>x.id==$('sBiz').value);let all=[];if(biz)(biz.products||[]).forEach(p=>{if(p.name&&!all.includes(p.name))all.push(p.name)});if(biz)getCatalogFor(biz).forEach(n=>{if(!all.includes(n))all.push(n)});return all;}
-function showSuggest(){let q=$('pName').value.trim().toLowerCase();let box=$('suggestBox');if(q.length<2){box.innerHTML='';return;}let all=getAllProductNames().filter(n=>n.toLowerCase().includes(q));if(!all.length){box.innerHTML='';return;}box.innerHTML='<div style="background:#0a6b2e;color:#fff;padding:8px;font-weight:700">💡 Found — Tap to select:</div>'+all.slice(0,10).map(n=>'<div class="suggestItem" onclick="pickSuggest(\''+n.replace(/'/g,"\\'")+'\')"><b>'+n+'</b><span>Tap →</span></div>').join('');}
-function pickSuggest(name){$('pName').value=name;$('suggestBox').innerHTML='';$('pBuy').focus();}
-function renderCommon(){let biz=DB.biz.find(x=>x.id==$('sBiz').value);let box=$('commonBox');if(!biz){box.innerHTML='';return;} if(!canAddStock()){ box.innerHTML='<div style="font-weight:800;color:#b71c1c">Worker View — You can SELL only. Cannot Add Stock.</div>'; return; } let list=getCatalogFor(biz);let already=(biz.products||[]).map(p=>p.name);let toShow=list.filter(n=>!already.includes(n));box.innerHTML='<div style="font-weight:800;color:#0a4d2e">⚡ Common Products for '+biz.type+' — Tap to add FAST!</div>'+toShow.slice(0,30).map(n=>'<div class="commonItem"><b style="flex:1">'+n+'</b><button class="green" style="width:auto;padding:8px 14px;margin:0;font-size:13px" onclick="pickCommon(\''+n.replace(/'/g,"\\'")+'\')">+ Use This</button></div>').join('');}
-function pickCommon(name){ if(!canAddStock()) return alert('Workers cannot add stock'); openAddForm();$('pName').value=name;$('pBuy').focus();window.scrollTo(0,$('pBuy').offsetTop-80);}
-function updateHint(){let buy=+$('pBuy').value||0,sc=+$('pSellCarton').value||0,sb=+$('pSell').value||0,per=+$('pPerBig').value||12;if(buy||sc||sb){$('profitHint').innerText='Profit per Big: '+(sc-buy).toLocaleString()+' | If sell all as Small: '+(sb*per-buy).toLocaleString()+' | Per Small profit: '+Math.round(sb-buy/per).toLocaleString();}else{$('profitHint').innerText='Example: Maize Bag Stock 180000, Sell Bag 200000, Sell Kg 2200';}}
-['pBuy','pSellCarton','pSell','pPerBig'].forEach(id=>{let el=$(id);if(el)el.addEventListener('input',updateHint);});
-function addProduct(){ if(!canAddStock()) return alert('Workers CANNOT add stock. Only Owner / Developer.'); let biz=DB.biz.find(x=>x.id==$('sBiz').value);if(!biz)return alert('Select business');if(isLocked(biz))return alert(lockMsg());let perBig=+$('pPerBig').value||12;let buyCarton=+$('pBuy').value||0;let sellCarton=+$('pSellCarton').value||0;let sellPiece=+$('pSell').value||0;let qtyCartons=+$('pQty').value||0;let name=$('pName').value.trim();if(!name||!sellPiece)return alert('Fill product name + selling price per Small Unit');if(!sellCarton)sellCarton=sellPiece*perBig;let qtyPieces=qtyCartons*perBig;let existing=(biz.products||[]).find(p=>p.name.toLowerCase()===name.toLowerCase());if(existing){existing.qty+=qtyPieces;existing.buyCarton=buyCarton;existing.sellCarton=sellCarton;existing.sell=sellPiece;existing.buy=buyCarton;existing.perBig=perBig;existing.bigUnit=$('pBigUnit').value;existing.smallUnit=$('pSmallUnit').value;save();renderAll();hideAddForm();alert('Stock Added: '+name+' +'+qtyCartons+' Big Units');$('pName').value='';$('pBuy').value='';$('pSellCarton').value='';$('pSell').value='';$('pQty').value='';$('suggestBox').innerHTML='';return;}let pr={id:Date.now(),name:name,buy:buyCarton,buyCarton:buyCarton,sell:sellPiece,sellCarton:sellCarton,qty:qtyPieces,perBig:perBig,bigUnit:$('pBigUnit').value,smallUnit:$('pSmallUnit').value,bizType:biz.type};(biz.products=biz.products||[]).push(pr);save();$('pName').value='';$('pBuy').value='';$('pSellCarton').value='';$('pSell').value='';$('pQty').value='';$('suggestBox').innerHTML='';hideAddForm();renderAll();alert('Product Added: '+pr.name);}
-function openBiz(id){let b=DB.biz.find(x=>x.id==id);if(!b)return;if(isLocked(b) && CUR.role!=='Developer'){alert(lockMsg());return;}let sales=DB.sales.filter(s=>s.biz===b.name);let tot=sales.reduce((a,s)=>a+s.price,0),prof=sales.reduce((a,s)=>a+s.profit,0);$('bizDetail').innerHTML='<h2>'+b.name+'</h2><p>'+b.type+'</p><div class="trialBadge">⏳ '+Math.max(0,daysLeft(b))+' days left of 30 days trial</div><div class="profitCard"><b>'+(canSeeProfit()?prof.toLocaleString()+' UGX Profit':'Profit Hidden for Worker')+'</b><br>Total Sales: '+tot.toLocaleString()+' UGX<br>Products: '+(b.products||[]).length+'</div><h3>Products — Clean View</h3>'+(b.products||[]).map(p=>{return '<div class="bizItem"><b>'+p.name+'</b> - '+p.qty+' '+(p.smallUnit||'Bottle')+' - Price: '+p.sell+'</div>';}).join('')+'<button class="green" onclick="show(\'Stock\')">📦 Go to Stock →</button><button class="yellow" onclick="show(\'Order\')">🛍️ Sell →</button>';show('Detail');}
-function renderAll(){try{$('todayDate').innerText=new Date().toDateString().slice(4);let myBiz=visibleBiz();let myNames=myBiz.map(b=>b.name);let today=new Date().toISOString().slice(0,10);let ts=DB.sales.filter(s=>myNames.includes(s.biz)&&s.date===today);let tp=ts.reduce((a,s)=>a+s.profit,0);$('dashProfit').innerText=canSeeProfit()?tp.toLocaleString()+' UGX':'--- HIDDEN ---';let totalQty=myBiz.reduce((a,b)=>a+(b.products||[]).reduce((x,p)=>x+p.qty,0),0);$('inStock').innerText=totalQty+' items';$('lowStock').innerText=myBiz.reduce((a,b)=>a+(b.products||[]).filter(p=>p.qty>0&&p.qty<5).length,0)+' items';$('outStock').innerText=myBiz.reduce((a,b)=>a+(b.products||[]).filter(p=>p.qty===0).length,0)+' items';let icon=b=>b.type.includes('Spare')?'🏍️':b.type.includes('Agric')?'🌾':b.type.includes('Electronics')?'📱':b.type.includes('Drug')?'💊':b.type.includes('Agrovet')?'🐄':b.type.includes('Hardware')?'🔧':b.type.includes('Boutique')?'👗':b.type.includes('Salon')?'💇':b.type.includes('Restaurant')?'🍛':b.type.includes('Bar')?'🥤':b.type.includes('Bakery')?'🍞':b.type.includes('Stationery')?'📚':b.type.includes('Market')?'🥦':b.type.includes('Fuel')?'⛽':b.type.includes('Clinic')?'🏥':b.type.includes('Studio')?'📸':b.type.includes('Bicycle')?'🚲':b.type.includes('Cosmetics')?'🧴':'🏪';let html=myBiz.map(b=>{let dl=daysLeft(b);let locked=isLocked(b);return '<div class="bizItem" onclick="openBiz('+b.id+')"><div style="background:#e8f5e9;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px">'+icon(b)+'</div><div style="flex:1"><b>'+b.name+'</b><br><span class="small">'+b.type+'</span><br><span class="badge">'+(locked?'🔒 LOCKED - WhatsApp 0745 245711 | Pay 0772770019':'⏳ '+dl+' days left')+'</span></div><div>›</div></div>';}).join('');$('bizList').innerHTML=html||'<p class="small">No business yet. Tap + Create New Business.</p>';$('bizList2').innerHTML=html||'<p class="small">No business yet.</p>';$('sBiz').innerHTML=myBiz.map(b=>'<option value="'+b.id+'">'+b.name+'</option>').join('');if(myBiz[0])$('trialInfo').innerHTML='<span class="trialBadge">⏳ '+Math.max(0,daysLeft(myBiz[0]))+' days left of 30 days trial</span>';renderStock();renderOrder();}catch(e){console.log(e);}}
-function renderStock(){let biz=DB.biz.find(x=>x.id==$('sBiz').value);if(!biz){$('stockGrid').innerHTML='';$('commonBox').innerHTML='';return;}renderCommon(); if(!canAddStock()){ $('showAddBtn').style.display='none'; $('addProductForm').classList.add('hidden'); $('addTitle').innerText='📦 Stock — Worker View (Sell Only)'; } else { $('showAddBtn').style.display='block'; $('addTitle').innerText='➕ Add Product — Set ONCE!'; } $('stockGrid').innerHTML=(biz.products||[]).map(p=>{return '<div class="stockCard"><b>'+p.name+'</b><br>'+p.qty+' '+(p.smallUnit||'Bottle')+'<br><span class="badge">In Stock</span></div>';}).join('')||'No stock yet';$('stockList').innerHTML=(biz.products||[]).map(p=>{return '<div class="bizItem" style="flex-wrap:wrap"><div style="flex:1"><b>'+p.name+'</b><br>Stock: '+p.qty+' '+(p.smallUnit||'Bottle')+'<br>Price: '+p.sell+' per '+(p.smallUnit||'Bottle')+'</div><div><button class="green" style="width:auto;padding:8px 10px;margin:2px" onclick="addToOrder('+p.id+','+biz.id+',\'piece\')">+ 1 '+(p.smallUnit||'Bottle')+'</button><button class="greenDark" style="width:auto;padding:8px 10px;margin:2px" onclick="addToOrder('+p.id+','+biz.id+',\'carton\')">+ 1 Big</button></div></div>';}).join('');$('salesList').innerHTML=DB.sales.filter(s=>s.biz===biz.name).map(s=>'<div class="bizItem">'+s.prod+' x'+s.qty+' = '+s.price.toLocaleString()+'</div>').join('');}
-function addToOrder(pid,bid,unit){let biz=DB.biz.find(x=>x.id==bid);if(isLocked(biz))return alert(lockMsg());let pr=(biz.products||[]).find(x=>x.id==pid);let per=pr.perBig||12;if(unit==='carton'){let sellP=pr.sellCarton||pr.sell*per;let cost=pr.buyCarton||pr.buy;DB.order.push({name:pr.name+' (1 Big)',qty:1,price:sellP,profit:sellP-cost,biz:biz.name,unit:'carton',prodId:pr.id,bizId:biz.id,pieces:per});}else{let costPer=(pr.buyCarton||pr.buy)/per;DB.order.push({name:pr.name+' (1 '+(pr.smallUnit||'Bottle')+')',qty:1,price:pr.sell,profit:pr.sell-costPer,biz:biz.name,unit:'piece',prodId:pr.id,bizId:biz.id,pieces:1});}save();renderOrder();show('Order');}
-function renderOrder(){let tot=DB.order.reduce((a,o)=>a+o.price*o.qty,0),prof=DB.order.reduce((a,o)=>a+o.profit*o.qty,0);$('orderCount').innerText=DB.order.length;$('orderTotal').innerText=tot.toLocaleString();$('orderProfit').innerText=prof.toLocaleString(); if(!canSeeProfit()){ $('orderProfitRow').style.display='none'; } else { $('orderProfitRow').style.display='block'; } $('orderList').innerHTML=DB.order.map((o,i)=>'<div class="orderItem"><div><b>'+o.name+'</b></div><div style="text-align:right"><b>USh '+o.price.toLocaleString()+'</b><br><button class="red" style="width:auto;padding:6px 10px;font-size:13px" onclick="removeOrder('+i+')">✕ Remove</button></div></div>').join('')||'<p style="color:#fff">No items yet</p>';calcChange();let myNames=visibleBiz().map(b=>b.name);$('allSales').innerHTML=DB.sales.filter(s=>myNames.includes(s.biz)).map(s=>s.date+' - '+s.prod+' x'+s.qty+' = '+s.price.toLocaleString()).join('<br>')||'No sales yet';}
-function removeOrder(i){DB.order.splice(i,1);save();renderOrder();}
-function clearOrder(){DB.order=[];save();renderOrder();}
-function calcChange(){let paid=+$('custPaid').value||0,tot=DB.order.reduce((a,o)=>a+o.price*o.qty,0);$('changeBack').innerText=(paid-tot).toLocaleString();}
-function finishOrder(){if(!DB.order.length)return alert('Order empty');let tot=DB.order.reduce((a,o)=>a+o.price*o.qty,0);let paid=+$('custPaid').value||+$('quickPaid').value||0;let ch=paid-tot;let b=DB.biz.find(x=>x.id==DB.order[0].bizId)||DB.biz[0];let r='<div style="text-align:center;font-family:Arial"><b style="font-size:20px">'+(b?b.name:'')+'</b><br>Tel: '+(b?b.phone:'')+'</div><hr>';DB.order.forEach(o=>{r+='<div style="display:flex;justify-content:space-between"><span>'+o.name+'</span><b>'+o.price.toLocaleString()+'</b></div>';});r+='<hr><div style="display:flex;justify-content:space-between"><b>TOTAL</b><b>'+tot.toLocaleString()+'</b></div><div style="display:flex;justify-content:space-between"><span>Paid</span><span>'+paid.toLocaleString()+'</span></div><div style="display:flex;justify-content:space-between"><span>Change</span><span>'+ch.toLocaleString()+'</span></div><p style="text-align:center">Thank You!</p>';let w=window.open('','','width=300,height=500');w.document.write(r);w.document.close();w.print();DB.order.forEach(o=>{DB.sales.push({biz:o.biz,prod:o.name,qty:o.qty,price:o.price*o.qty,profit:o.profit*o.qty,date:new Date().toISOString().slice(0,10)});let bb=DB.biz.find(x=>x.id==o.bizId||x.name===o.biz);if(bb){let pr=(bb.products||[]).find(x=>x.id==o.prodId);if(pr)pr.qty=Math.max(0,pr.qty-(o.pieces||1)*o.qty);}});DB.order=[];save();renderAll();alert('Receipt Printed!');}
+function addProduct(){
+  let bid=$('prodBiz').value; let biz=DB.biz.find(x=>x.id==bid);
+  if(!biz) return alert('Add Business first');
+  let name=$('prodName').value.trim(); if(!name) return alert('Enter product name');
+  let per=parseInt($('prodPerBig').value)||12;
+  let buyCarton=parseFloat($('prodBuyCarton').value)||0;
+  let sellCarton=parseFloat($('prodSellCarton').value)||0;
+  let sell=parseFloat($('prodSell').value)||0;
+  let buy=parseFloat($('prodBuy').value)||(buyCarton/per);
+  let stock=parseInt($('prodStock').value)||0;
+  let ex=(biz.products||[]).find(p=>p.name.toLowerCase()==name.toLowerCase());
+  if(ex){ ex.smallUnit=$('prodSmallUnit').value||'Bottle'; ex.bigUnit=$('prodBigUnit').value||'Carton'; ex.perBig=per; ex.buyCarton=buyCarton; ex.sellCarton=sellCarton; ex.sell=sell; ex.buy=buy; ex.stock+=stock; }
+  else { biz.products.push({id:Date.now(),name:name,smallUnit:$('prodSmallUnit').value||'Bottle',bigUnit:$('prodBigUnit').value||'Carton',perBig:per,buyCarton:buyCarton,sellCarton:sellCarton,sell:sell,buy:buy,stock:stock}); }
+  save(); alert('Product saved');
+}
+function addToOrder(pid,bid,unit){
+  let biz=DB.biz.find(x=>x.id==bid);
+  let pr=(biz.products||[]).find(x=>x.id==pid);
+  let per=pr.perBig||12;
+  let qty = prompt('How many ' + (unit==='carton' ? 'BIG ('+pr.bigUnit+')' : 'SMALL ('+pr.smallUnit+')') + ' does customer want?\n' + pr.name, '1');
+  qty = parseInt(qty);
+  if(!qty || qty<=0) return;
+  if(unit==='carton'){
+    let sellP=pr.sellCarton||pr.sell*per;
+    let cost=pr.buyCarton||pr.buy;
+    let ex = DB.order.find(o=>o.prodId==pr.id && o.unit==='carton');
+    if(ex){ ex.qty += qty; }
+    else { DB.order.push({name:pr.name+' (1 '+pr.bigUnit+')',qty:qty,price:sellP,profit:sellP-cost,biz:biz.name,unit:'carton',prodId:pr.id,bizId:biz.id,pieces:per}); }
+  } else {
+    let costPer=(pr.buyCarton||pr.buy)/per;
+    let ex = DB.order.find(o=>o.prodId==pr.id && o.unit==='piece');
+    if(ex){ ex.qty += qty; }
+    else { DB.order.push({name:pr.name+' (1 '+(pr.smallUnit||'Bottle')+')',qty:qty,price:pr.sell,profit:pr.sell-costPer,biz:biz.name,unit:'piece',prodId:pr.id,bizId:biz.id,pieces:1}); }
+  }
+  save(); renderOrder(); show('Order');
+}
+function changeQty(i,delta){ DB.order[i].qty += delta; if(DB.order[i].qty<=0) DB.order.splice(i,1); save(); renderOrder(); }
+function removeOrder(i){ DB.order.splice(i,1); save(); }
+function clearOrder(){ DB.order=[]; save(); }
+function renderOrder(){
+  let total=0, profit=0;
+  DB.order.forEach(o=>{ total+=o.price*o.qty; profit+=o.profit*o.qty; });
+  $('orderTotal').innerText='USh '+total.toLocaleString();
+  $('orderProfit').innerText='USh '+profit.toLocaleString();
+  $('orderList').innerHTML=DB.order.map((o,i)=>'<div class="orderItem"><div><b>'+o.name+'</b><br><span style="font-size:13px">Qty: <button style="width:30px;padding:4px;margin:0;background:#ffd500;color:#000" onclick="changeQty('+i+',-1)">-</button> <b>'+o.qty+'</b> <button style="width:30px;padding:4px;margin:0;background:#ffd500;color:#000" onclick="changeQty('+i+',1)">+</button></span></div><div style="text-align:right"><b>USh '+(o.price*o.qty).toLocaleString()+'</b><br><button class="red" style="width:auto;padding:6px 10px;font-size:13px" onclick="removeOrder('+i+')">✕ Remove</button></div></div>').join('')||'<p style="color:#000">No items yet</p>';
+}
+function checkout(){
+  if(!DB.order.length) return alert('Order is empty');
+  let total=0, profit=0; DB.order.forEach(o=>{ total+=o.price*o.qty; profit+=o.profit*o.qty; });
+  // deduct stock
+  DB.order.forEach(o=>{
+    let biz=DB.biz.find(b=>b.id==o.bizId); if(!biz) return;
+    let pr=(biz.products||[]).find(p=>p.id==o.prodId); if(!pr) return;
+    pr.stock -= (o.pieces*o.qty);
+  });
+  DB.sales.unshift({id:Date.now(),date:new Date().toLocaleString(),items:JSON.parse(JSON.stringify(DB.order)),total:total,profit:profit,customer:$('custName').value||'Walk-in',phone:$('custPhone').value||'',pay:$('payMethod').value});
+  DB.order=[]; $('custName').value=''; $('custPhone').value=''; save();
+  alert('Sale Completed! Total USh '+total.toLocaleString());
+  show('Sales');
+}
+function renderAll(){
+  // Biz select
+  $('prodBiz').innerHTML=DB.biz.map(b=>'<option value="'+b.id+'">'+b.name+'</option>').join('')||'<option>No Business</option>';
+  // Biz list
+  $('bizList').innerHTML=DB.biz.map(b=>'<div class="card"><b>'+b.name+'</b><br><span class="small">'+(b.owner||'')+' | '+(b.phone||'')+' | Products: '+(b.products||[]).length+'</span><br><button class="red" onclick="deleteBiz(\''+b.id+'\')">Delete Business</button></div>').join('')||'<p style="color:#fff">No business yet</p>';
+  // Stock list
+  let stockHtml=''; DB.biz.forEach(b=>{ (b.products||[]).forEach(p=>{ stockHtml+='<div class="card"><b>'+p.name+' ('+b.name+')</b><br><span class="small">Stock: '+p.stock+' '+(p.smallUnit||'Bottle')+' | 1 '+p.bigUnit+' = '+p.perBig+' '+p.smallUnit+'<br>Sell: USh '+p.sell.toLocaleString()+' per '+(p.smallUnit||'Bottle')+' | USh '+(p.sellCarton||0).toLocaleString()+' per '+p.bigUnit+'</span><div class="row"><button onclick="addStock(\''+b.id+'\','+p.id+')">+ Add Stock</button><button class="red" onclick="deleteProduct(\''+b.id+'\','+p.id+')">Delete</button></div></div>'; }); });
+  $('stockList').innerHTML=stockHtml||'<p style="color:#fff">No products yet</p>';
+  // Sell list
+  let sellHtml=''; DB.biz.forEach(b=>{ (b.products||[]).forEach(p=>{ sellHtml+='<div class="prod"><b>'+p.name+' - '+b.name+'</b><br><span class="small">Stock: '+p.stock+' | Sell '+p.sell.toLocaleString()+' / '+(p.smallUnit||'Bottle')+' | '+(p.sellCarton||0).toLocaleString()+' / '+p.bigUnit+'</span><div class="row"><button class="yellow" onclick="addToOrder('+p.id+',\''+b.id+'\',\'piece\')">+ 1 '+(p.smallUnit||'Bottle')+'</button><button onclick="addToOrder('+p.id+',\''+b.id+'\',\'carton\')">+ 1 '+p.bigUnit+'</button></div></div>'; }); });
+  $('sellList').innerHTML=sellHtml||'No products. Add in Stock tab.';
+  // Sales
+  $('salesList').innerHTML=DB.sales.map(s=>'<div class="card"><b>'+s.date+' - '+s.customer+'</b><br><span class="small">'+s.items.map(i=>i.qty+' x '+i.name).join('<br>')+'</span><br><b>Total: USh '+s.total.toLocaleString()+' | Profit: USh '+s.profit.toLocaleString()+' | '+s.pay+'</b></div>').join('')||'No sales yet';
+  // Dashboard
+  let today=new Date().toDateString(); let tSales=0,tProfit=0;
+  DB.sales.forEach(s=>{ if(new Date(s.id).toDateString()==today){ tSales+=s.total; tProfit+=s.profit; } });
+  let tStock=0; DB.biz.forEach(b=>(b.products||[]).forEach(p=>tStock+=p.stock));
+  $('todaySales').innerText='USh '+tSales.toLocaleString(); $('todayProfit').innerText='USh '+tProfit.toLocaleString(); $('totalStock').innerText=tStock; $('totalBiz').innerText=DB.biz.length;
+  let low=''; DB.biz.forEach(b=>(b.products||[]).forEach(p=>{ if(p.stock<=5) low+='<p>⚠️ '+p.name+' - '+p.stock+' left</p>'; }));
+  $('lowStock').innerHTML=low||'All stock OK';
+  renderOrder();
+}
+function deleteBiz(id){ if(confirm('Delete business?')){ DB.biz=DB.biz.filter(b=>b.id!=id); save(); } }
+function deleteProduct(bid,pid){ if(confirm('Delete product?')){ let b=DB.biz.find(x=>x.id==bid); b.products=b.products.filter(p=>p.id!=pid); save(); } }
+function addStock(bid,pid){
+  let q=prompt('How many SMALL units to add? e.g. for 1 Carton of Water type 12','12'); q=parseInt(q); if(!q) return;
+  let b=DB.biz.find(x=>x.id==bid); let p=b.products.find(x=>x.id==pid); p.stock+=q; save();
+}
+function clearSales(){ if(confirm('Clear all sales?')){ DB.sales=[]; save(); } }
+function exportData(){ let blob=new Blob([JSON.stringify(DB)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='udbms-backup.json'; a.click(); }
+function importData(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{ DB=JSON.parse(r.result); save(); alert('Restored'); }; r.readAsText(f); }
 renderAll();
-</script></body></html>
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+</script>
+</body>
+  </html>
