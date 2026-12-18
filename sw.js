@@ -1,4 +1,4 @@
-const CACHE = 'udbms-v2-offline';
+const CACHE = 'udbms-v4-no-banner';
 const FILES = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
