@@ -18,13 +18,13 @@ header h1{margin:0;font-size:22px}header p{margin:2px 0 0;font-size:12px;opacity
 .card h3{margin:0 0 10px;color:#0a8a3c}
 input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
 button{width:100%;padding:12px;border:none;border-radius:8px;background:#0a8a3c;color:#fff;font-weight:800;font-size:15px;margin-top:6px;cursor:pointer}
-button.yellow{background:#ffd500;color:#000}button.red{background:#e53935}
+button.yellow{background:#ffd500;color:#000}button.red{background:#e53935}button.grey{background:#777}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .prod{border:1px solid #eee;border-radius:10px;padding:10px;margin-bottom:8px;background:#f9f9f9}
-.small{font-size:13px;color:#555}
-.orderItem{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:10px;border-radius:10px;margin-bottom:8px;border:1px solid #eee}
+.prod b{font-size:16px}.small{font-size:13px;color:#555}
+.orderItem{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#000;padding:10px;border-radius:10px;margin-bottom:8px}
 .stat{background:#ffd500;padding:10px;border-radius:10px;text-align:center;font-weight:800}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
 </head>
 <body>
@@ -59,8 +59,8 @@ button.yellow{background:#ffd500;color:#000}button.red{background:#e53935}
   <div class="card"><h3>Add / Edit Product</h3>
     <select id="prodBiz"></select>
     <input id="prodName" placeholder="Product Name e.g. Water">
-    <div class="row"><input id="prodSmallUnit" placeholder="Small Unit" value="Bottle"><input id="prodBigUnit" placeholder="Big Unit" value="Carton"></div>
-    <div class="row"><input id="prodPerBig" type="number" placeholder="Small in 1 Big e.g. 12" value="12"><input id="prodBuyCarton" type="number" placeholder="Buy Price per Carton"></div>
+    <div class="row"><input id="prodSmallUnit" placeholder="Small Unit e.g. Bottle" value="Bottle"><input id="prodBigUnit" placeholder="Big Unit e.g. Carton" value="Carton"></div>
+    <div class="row"><input id="prodPerBig" type="number" placeholder="How many small in 1 Big? e.g. 12" value="12"><input id="prodBuyCarton" type="number" placeholder="Buy Price per Carton"></div>
     <div class="row"><input id="prodSellCarton" type="number" placeholder="Sell Price per Carton"><input id="prodSell" type="number" placeholder="Sell Price per Bottle"></div>
     <div class="row"><input id="prodBuy" type="number" placeholder="Buy Price per Bottle (auto)"><input id="prodStock" type="number" placeholder="Opening Stock in Bottles"></div>
     <button onclick="addProduct()">Save Product</button>
@@ -91,7 +91,7 @@ button.yellow{background:#ffd500;color:#000}button.red{background:#e53935}
   <button class="yellow" onclick="document.getElementById('importFile').click()">⬆ Restore Backup</button>
   <input type="file" id="importFile" style="display:none" onchange="importData(event)">
   </div>
-  <div class="card"><h3>App Info</h3><p class="small">UDBMS v5 - Works Offline. How many box in Selling.</p></div>
+  <div class="card"><h3>App Info</h3><p class="small">UDBMS v6 - How many box FIXED in Selling.</p></div>
 </div>
 
 <div class="tabs">
@@ -106,12 +106,15 @@ button.yellow{background:#ffd500;color:#000}button.red{background:#e53935}
 <script>
 let DB = JSON.parse(localStorage.getItem('udbms_db')||'{"biz":[],"order":[],"sales":[]}');
 if(!DB.biz) DB.biz=[]; if(!DB.order) DB.order=[]; if(!DB.sales) DB.sales=[];
+let IS_ONLINE = navigator.onLine;
 function updateOfflineBanner(){}
-window.addEventListener('online', ()=>{ updateOfflineBanner(); });
-window.addEventListener('offline', ()=>{ updateOfflineBanner(); });
+window.addEventListener('online', ()=>{ IS_ONLINE=true; updateOfflineBanner(); syncWhenOnline(); });
+window.addEventListener('offline', ()=>{ IS_ONLINE=false; updateOfflineBanner(); });
+function syncWhenOnline(){}
 function $(id){ return document.getElementById(id); }
 function save(){ localStorage.setItem('udbms_db', JSON.stringify(DB)); renderAll(); }
-function show(p){ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active')); document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active')); $(p).classList.add('active'); $('t-'+p).classList.add('active'); }
+function show(p){ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active')); document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active')); $(''+p).classList.add('active'); $('t-'+p).classList.add('active'); }
+function isLocked(biz){ return false; } function lockMsg(){ return ''; }
 
 function addBiz(){
   let n=$('bizName').value.trim(); if(!n) return alert('Enter business name');
@@ -133,13 +136,14 @@ function addProduct(){
   else { biz.products.push({id:Date.now(),name:name,smallUnit:$('prodSmallUnit').value||'Bottle',bigUnit:$('prodBigUnit').value||'Carton',perBig:per,buyCarton:buyCarton,sellCarton:sellCarton,sell:sell,buy:buy,stock:stock}); }
   save(); alert('Product saved');
 }
+// *** FIXED: reads How many box, no popup ***
 function addToOrder(pid,bid,unit){
   let biz=DB.biz.find(x=>x.id==bid);
   let pr=(biz.products||[]).find(x=>x.id==pid);
   let per=pr.perBig||12;
-  let qtyInput = document.getElementById('qty-'+pid);
-  let qty = qtyInput ? parseInt(qtyInput.value) : 1;
-  if(!qty || qty<=0) qty = 1;
+  let qtyInput=document.getElementById('qty-'+pid);
+  let qty=qtyInput?parseInt(qtyInput.value):1;
+  if(!qty||qty<=0) qty=1;
   if(unit==='carton'){
     let sellP=pr.sellCarton||pr.sell*per;
     let cost=pr.buyCarton||pr.buy;
@@ -152,7 +156,7 @@ function addToOrder(pid,bid,unit){
     if(ex){ ex.qty += qty; }
     else { DB.order.push({name:pr.name+' (1 '+(pr.smallUnit||'Bottle')+')',qty:qty,price:pr.sell,profit:pr.sell-costPer,biz:biz.name,unit:'piece',prodId:pr.id,bizId:biz.id,pieces:1}); }
   }
-  if(qtyInput) qtyInput.value = 1;
+  if(qtyInput) qtyInput.value=1;
   save(); renderOrder();
 }
 function changeQty(i,delta){ DB.order[i].qty += delta; if(DB.order[i].qty<=0) DB.order.splice(i,1); save(); renderOrder(); }
@@ -163,7 +167,7 @@ function renderOrder(){
   DB.order.forEach(o=>{ total+=o.price*o.qty; profit+=o.profit*o.qty; });
   $('orderTotal').innerText='USh '+total.toLocaleString();
   $('orderProfit').innerText='USh '+profit.toLocaleString();
-  $('orderList').innerHTML=DB.order.map((o,i)=>'<div class="orderItem"><div><b>'+o.name+'</b><br><span style="font-size:13px">Qty: <button style="width:30px;padding:4px;margin:0;background:#ffd500;color:#000" onclick="changeQty('+i+',-1)">-</button> <b>'+o.qty+'</b> <button style="width:30px;padding:4px;margin:0;background:#ffd500;color:#000" onclick="changeQty('+i+',1)">+</button></span></div><div style="text-align:right"><b>USh '+(o.price*o.qty).toLocaleString()+'</b><br><button class="red" style="width:auto;padding:6px 10px;font-size:13px" onclick="removeOrder('+i+')">✕ Remove</button></div></div>').join('')||'<p>No items yet</p>';
+  $('orderList').innerHTML=DB.order.map((o,i)=>'<div class="orderItem"><div><b>'+o.name+'</b><br><span style="font-size:13px">Qty: <button style="width:30px;padding:4px;margin:0;background:#ffd500;color:#000" onclick="changeQty('+i+',-1)">-</button> <b>'+o.qty+'</b> <button style="width:30px;padding:4px;margin:0;background:#ffd500;color:#000" onclick="changeQty('+i+',1)">+</button></span></div><div style="text-align:right"><b>USh '+(o.price*o.qty).toLocaleString()+'</b><br><button class="red" style="width:auto;padding:6px 10px;font-size:13px" onclick="removeOrder('+i+')">✕ Remove</button></div></div>').join('')||'<p style="color:#000">No items yet</p>';
 }
 function checkout(){
   if(!DB.order.length) return alert('Order is empty');
@@ -183,7 +187,8 @@ function renderAll(){
   $('bizList').innerHTML=DB.biz.map(b=>'<div class="card"><b>'+b.name+'</b><br><span class="small">'+(b.owner||'')+' | '+(b.phone||'')+' | Products: '+(b.products||[]).length+'</span><br><button class="red" onclick="deleteBiz(\''+b.id+'\')">Delete Business</button></div>').join('')||'<p style="color:#fff">No business yet</p>';
   let stockHtml=''; DB.biz.forEach(b=>{ (b.products||[]).forEach(p=>{ stockHtml+='<div class="card"><b>'+p.name+' ('+b.name+')</b><br><span class="small">Stock: '+p.stock+' '+(p.smallUnit||'Bottle')+' | 1 '+p.bigUnit+' = '+p.perBig+' '+p.smallUnit+'<br>Sell: USh '+p.sell.toLocaleString()+' per '+(p.smallUnit||'Bottle')+' | USh '+(p.sellCarton||0).toLocaleString()+' per '+p.bigUnit+'</span><div class="row"><button onclick="addStock(\''+b.id+'\','+p.id+')">+ Add Stock</button><button class="red" onclick="deleteProduct(\''+b.id+'\','+p.id+')">Delete</button></div></div>'; }); });
   $('stockList').innerHTML=stockHtml||'<p style="color:#fff">No products yet</p>';
-  let sellHtml=''; DB.biz.forEach(b=>{ (b.products||[]).forEach(p=>{ sellHtml+='<div class="prod"><b>'+p.name+' - '+b.name+'</b><br><span class="small">Stock: '+p.stock+' | Sell '+p.sell.toLocaleString()+' / '+(p.smallUnit||'Bottle')+' | '+(p.sellCarton||0).toLocaleString()+' / '+p.bigUnit+'</span><div style="display:flex;align-items:center;gap:8px;margin:8px 0"><b>How many?</b><input id="qty-'+p.id+'" type="number" value="1" min="1" style="width:80px;text-align:center;font-size:18px;font-weight:800;margin:0"></div><div class="row"><button class="yellow" onclick="addToOrder('+p.id+',\''+b.id+'\',\'piece\')">+ '+(p.smallUnit||'Bottle')+'</button><button onclick="addToOrder('+p.id+',\''+b.id+'\',\'carton\')">+ '+p.bigUnit+'</button></div></div>'; }); });
+  // *** FIXED: How many box added here ***
+  let sellHtml=''; DB.biz.forEach(b=>{ (b.products||[]).forEach(p=>{ sellHtml+='<div class="prod"><b>'+p.name+' - '+b.name+'</b><br><span class="small">Stock: '+p.stock+' | Sell '+p.sell.toLocaleString()+' / '+(p.smallUnit||'Bottle')+' | '+(p.sellCarton||0).toLocaleString()+' / '+p.bigUnit+'</span><div style="display:flex;align-items:center;gap:8px;margin:8px 0"><b style="font-size:16px">How many?</b><input id="qty-'+p.id+'" type="number" value="1" min="1" style="width:90px;text-align:center;font-size:20px;font-weight:800;margin:0;padding:8px"></div><div class="row"><button class="yellow" onclick="addToOrder('+p.id+',\''+b.id+'\',\'piece\')">+ '+(p.smallUnit||'Bottle')+'</button><button onclick="addToOrder('+p.id+',\''+b.id+'\',\'carton\')">+ '+p.bigUnit+'</button></div></div>'; }); });
   $('sellList').innerHTML=sellHtml||'No products. Add in Stock tab.';
   $('salesList').innerHTML=DB.sales.map(s=>'<div class="card"><b>'+s.date+' - '+s.customer+'</b><br><span class="small">'+s.items.map(i=>i.qty+' x '+i.name).join('<br>')+'</span><br><b>Total: USh '+s.total.toLocaleString()+' | Profit: USh '+s.profit.toLocaleString()+' | '+s.pay+'</b></div>').join('')||'No sales yet';
   let today=new Date().toDateString(); let tSales=0,tProfit=0;
